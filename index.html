@@ -1,0 +1,698 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>تخته هوشمند آموزشی | آرش شهبازیان</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1b2a4e;--t:#14b8a6;--v:#8b5cf6;--o:#f97316}
+*{box-sizing:border-box;margin:0;font-family:Vazirmatn,Tahoma,sans-serif;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+html,body{height:100%;overflow:hidden;background:#e9eef7}
+body{display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;color:#fff;background:linear-gradient(90deg,var(--n),#4c2a9a)}
+h1{font-size:17px}.cr{font-size:12px;padding:2px 10px;border-radius:20px;background:var(--o)}
+button,select{flex:none;border:0;border-radius:10px;padding:6px 9px;font-size:15px;background:#eef2ff;color:var(--n);cursor:pointer;white-space:nowrap}
+header button,header select{background:rgba(255,255,255,.18);color:#fff;font-size:13px}header option{color:#000}
+button:active{background:#ddd6fe}button.on{background:var(--t);color:#fff}
+#tb{display:flex;gap:5px;align-items:center;overflow-x:auto;padding:6px 8px;background:#fff;border-bottom:3px solid var(--t)}
+#tb input[type=color]{width:34px;height:34px;border:0;padding:0;flex:none;background:none}
+.sw{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #aab}
+#pn{width:54px;padding:5px;border:1px solid #ccd;border-radius:8px}
+#bw{flex:1;position:relative;min-height:0}#cv{touch-action:none;display:block}
+#ts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--n);color:#fff;padding:8px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;z-index:9;font-size:14px}
+#wd{position:fixed;top:100px;left:10px;z-index:5;display:none;min-width:200px;padding:10px;border-radius:14px;background:#fff;box-shadow:0 8px 30px #0004}
+#wd>div:first-child{text-align:left;margin-bottom:6px}
+.big{font-size:28px;text-align:center;margin:8px 0;color:var(--v);font-weight:700}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;direction:ltr;margin-top:6px}
+#wd input,#wd textarea{width:100%;padding:5px;border:1px solid #ccd;border-radius:8px}
+#rm{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:9}
+#rm>div{background:#fff;padding:14px;border-radius:14px;width:min(92%,640px);text-align:center}
+#rm video{width:100%;border-radius:10px}#rm a{display:inline-block;margin:8px;padding:8px 14px;border-radius:10px;background:var(--o);color:#fff;text-decoration:none}
+
+body{background:linear-gradient(160deg,#f8d3b8,#cdbcf3 65%,#b8a2ee)}#old{display:none}
+#top{display:flex;gap:2px;overflow-x:auto;padding:8px 6px;background:#fff;border-bottom:1px solid #e6e0f7;flex:none}
+.ti{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;padding:6px 4px;border-radius:18px;background:none;color:#6b6a85;font-size:13px;position:relative}
+.ti i{font-style:normal;font-size:24px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.ti.on{background:#efe8fd;color:#5b3fc4}.ti.on:after{content:'';position:absolute;bottom:1px;width:26px;height:3px;border-radius:3px;background:#7b5cf0}
+.sp{width:1px;background:#ddd;margin:8px 4px;flex:none}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:8px;flex:none;background:#fff}
+.ch{flex:none;padding:10px 16px;border-radius:16px;background:#ece7fb;color:#4b3a8f;font-size:15px}.ch.on{background:#e1f4e6;color:#17663a}
+#bw{margin:8px 10px 14px;border-radius:24px;background:#fdfcff;border:3px solid #fff;box-shadow:0 6px 24px rgba(110,80,200,.2);overflow:auto;overscroll-behavior:contain}#cv{border-radius:21px;max-width:none}
+#brand{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:12px;color:#7b5cf0;background:#fff;padding:2px 14px;border-radius:12px;border:1px solid #e1d8fa;pointer-events:none;white-space:nowrap}
+#pb{position:absolute;bottom:34px;left:10px;display:none;gap:6px;align-items:center;background:#fff;border-radius:16px;padding:4px 8px;box-shadow:0 2px 10px #0002}
+#pn2{position:fixed;left:50%;transform:translateX(-50%);width:min(94vw,720px);top:150px;bottom:60px;overflow:auto;display:none;z-index:6;background:#fff;border:1px solid #e9e2fa;border-radius:28px;padding:14px;box-shadow:0 10px 40px rgba(90,60,180,.3)}
+.ph{display:flex;gap:8px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #eee}.ph b{color:#6a4fc2;font-size:19px;flex:1}
+.ph button{padding:10px 16px;border-radius:14px;background:#e9e0fb;color:#5b3fc4;font-size:15px}#pcl{background:#eee!important;color:#555!important}
+#ps{width:100%;padding:16px;font-size:17px;border:2px solid #ded4f7;border-radius:18px;background:#fbf9ff}.hint{color:#6f6a85;font-size:14px;margin:10px 4px}
+.cat{border:1px solid #e1d8fa;border-radius:20px;margin-bottom:12px;overflow:hidden}.ch2{display:flex;align-items:center;gap:8px;padding:16px;background:#f3effd;cursor:pointer;color:#3f3270}
+.ch2 b{font-size:17px}.ch2 small{color:#8a82aa;flex:1}.gr{display:none;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}.cat.open .gr{display:grid}
+.tl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 4px;min-height:96px;border-radius:18px;border:1px solid rgba(120,90,200,.12);color:#4a3d7a;font-size:14px;white-space:normal;line-height:1.5}.tl i{font-style:normal;font-size:38px}
+#po{position:fixed;top:150px;right:12px;width:min(92vw,330px);display:none;z-index:6;background:#fff;border:1px solid #e1d8fa;border-radius:20px;padding:12px;box-shadow:0 10px 30px rgba(90,60,180,.3)}
+#po .pr{display:flex;align-items:center;gap:10px;margin:8px 0}#po .pr>span:first-child{width:64px;color:#5b3fc4}#po input[type=range]{flex:1}#po input[type=color]{width:44px;height:36px;border:0;padding:0;background:none}#sws{flex-wrap:wrap}
+#wd{z-index:7;max-width:92vw}.lt{padding:0}
+#rsec select{width:100%;padding:12px;margin:6px 0;font-size:16px;border:1px solid #333;border-radius:6px;background:#fff}#rsec h4{color:#5b3fc4;margin:14px 0 8px;font-size:15px}
+.r3,.r2{display:grid;gap:8px}.r3{grid-template-columns:repeat(3,1fr)}.r2{grid-template-columns:repeat(2,1fr)}.rb{padding:16px 8px;border-radius:16px;font-size:15px;white-space:normal;line-height:1.5}.rg{background:#f1e6dc!important;color:#4a3d3a!important;font-size:17px;padding:14px 16px;border-radius:14px;margin:4px 0}
+#rb{position:fixed;top:96px;left:50%;transform:translateX(-50%);display:none;gap:10px;align-items:center;background:#fff;border:2px solid #ef4444;border-radius:24px;padding:6px 14px;z-index:8;box-shadow:0 6px 20px #0004}#rt{font-weight:700;color:#ef4444;direction:ltr}
+
+#guideOverlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(20,25,55,.62);backdrop-filter:blur(5px)}
+#guideBox{width:min(96vw,820px);max-height:92dvh;overflow:auto;background:#fff;border-radius:26px;padding:18px;box-shadow:0 18px 60px #17133d66;color:#263252}
+.guideHead{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #eee}
+.guideHead h2{font-size:20px;color:#5139a4;flex:1}.guideClose{background:#f1edfb;color:#51409a;font-size:20px}
+.guideCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.guideCard{border:1px solid #e8e1fa;border-radius:20px;padding:14px;background:linear-gradient(145deg,#fff,#f8f6ff)}
+.guideCard h3{font-size:17px;margin-bottom:10px;color:#49368f}.guideCard h3 span{font-size:24px;margin-left:6px}
+.guideSteps{padding:0 22px 0 0;margin:0;line-height:1.9;font-size:14px}.guideSteps li{padding:2px 0}
+.guideNotes{margin-top:14px;padding:14px;border-radius:18px;background:#f2fbfa;border:1px solid #d5f1ec;font-size:13px;line-height:1.9}
+.guideActions{display:flex;justify-content:flex-start;gap:8px;margin-top:14px;flex-wrap:wrap}.guideBack{background:#5139a4;color:white;padding:10px 18px}
+@media(max-width:620px){#guideBox{padding:13px;border-radius:20px}.guideCards{grid-template-columns:1fr}.guideHead h2{font-size:17px}.guideSteps{font-size:13px}}
+
+#top{align-items:center;scrollbar-width:thin}
+.ti{transition:background .15s,transform .15s}.ti:hover{background:#f1edff;color:#4937a0}
+#toolSearchWrap{position:relative;flex:0 0 190px;min-width:160px;margin:0 4px;z-index:12}
+#toolSearchInput{width:100%;padding:10px 12px;border:2px solid #d8cff7;border-radius:14px;background:#fbfaff;color:#272044;font-size:13px;outline:none}
+#toolSearchInput:focus{border-color:#7655d8;box-shadow:0 0 0 3px #7655d822}
+#toolSearchResults{display:none;position:fixed;top:90px;right:8px;width:min(88vw,330px);max-height:55vh;overflow:auto;background:#fff;border:1px solid #ddd4fa;border-radius:16px;box-shadow:0 12px 35px #34245a33;padding:7px;z-index:30}
+.toolSearchItem{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:10px;border-radius:11px;background:#f8f6ff;color:#35285f;margin:3px 0;white-space:normal}
+.toolSearchItem i{font-style:normal;font-size:22px;width:32px;text-align:center}
+#boardZoom{position:fixed;right:16px;bottom:18px;z-index:10;display:flex;flex-direction:column;gap:8px}
+#boardZoom button{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#5b42c8,#8b5cf6);color:#fff;font-size:30px;font-weight:700;box-shadow:0 5px 16px #39217a44;padding:0}
+#boardZoom button:active{transform:scale(.94)}
+#po .settingsHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #eee}
+#po .settingsHead b{color:#5139a4}#po .settingsHead button{background:#f3efff;color:#4937a0}
+#wordOverlay{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:12px;background:#17142dcc;backdrop-filter:blur(4px)}
+#wordBox{width:min(96vw,1000px);height:min(92dvh,900px);display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 16px 55px #0005;color:#263252}
+.wordHead{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(90deg,#263a70,#6544b5);color:white}
+.wordHead b{flex:1;font-size:17px}.wordHead button{background:#ffffff2a;color:#fff;font-size:22px}
+.wordTools{display:flex;gap:6px;flex-wrap:wrap;padding:9px;border-bottom:1px solid #e8e4f3;background:#f8f6ff}
+.wordTools button{background:#eae5fa;color:#423276;padding:8px 12px;font-size:13px}
+#wordHint{padding:7px 12px;color:#716b83;font-size:12px;background:#fffdf5}
+#wordEditor{flex:1;overflow:auto;padding:28px;outline:none;line-height:2;font-family:Arial,Tahoma,sans-serif;font-size:16px;color:#222;user-select:text;-webkit-user-select:text;direction:rtl}
+#wordEditor *{font-family:Arial,Tahoma,sans-serif;user-select:text;-webkit-user-select:text}
+#wordEditor p{margin:0 0 10px}#wordEditor h1,#wordEditor h2,#wordEditor h3{margin:12px 0}
+@media(max-width:620px){#toolSearchWrap{flex-basis:150px;min-width:130px}#boardZoom{right:9px;bottom:12px}#boardZoom button{width:46px;height:46px}#wordEditor{padding:16px}.wordTools button{padding:7px 9px}}
+
+#repairMenuBtn{position:static;flex:none;margin:0 4px;padding:10px 16px;border-radius:16px;background:#ece7fb;color:#4b3a8f;font-size:15px;box-shadow:none;font-weight:700;white-space:nowrap}
+#repairPanel{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:12px;background:#111827aa}
+#repairPanel .rpbox{width:min(94vw,560px);max-height:90dvh;overflow:auto;background:white;color:#17233f;border-radius:20px;padding:16px;box-shadow:0 12px 40px #0005}
+#repairPanel h2{font-size:18px;margin:0 0 12px}
+#repairPanel h3{font-size:14px;margin:14px 0 7px;color:#5b42c8}
+#repairPanel .rpgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#repairPanel button,#repairPanel select,#repairPanel input{width:100%;padding:10px;border:1px solid #d8d2ed;border-radius:10px;background:#f6f4ff;color:#252044;font-size:14px}
+#repairPanel button{font-weight:700}
+#repairPanel .note{font-size:12px;line-height:1.8;color:#64748b;margin-top:8px}
+#repairPanel .head{display:flex;align-items:center;gap:8px}
+#repairPanel .head h2{flex:1}
+@media print{body{background:#fff!important}#repairMenuBtn,#repairPanel,#boardZoom,#top,#chips{display:none!important}#bw{margin:0!important;border:0!important;box-shadow:none!important}}
+</style></head><body><div id=old><header><h1>🎓 تخته هوشمند آموزشی</h1><span class=cr>✨ طراح: آرش شهبازیان</span><span style="flex:1"></span>
+<button id=bbp title="بارگذاری کتاب PDF">📕 کتاب</button><button id=bbi title="افزودن تصویر">🖼️ تصویر</button><button id=bbs title="ذخیره تخته به‌صورت PNG">💾 PNG</button><button id=bbj title="ذخیره پروژه (JSON)">📥 پروژه</button><button id=bbo title="بازکردن پروژه">📤 بازکردن</button><button id=brec title="ضبط تدریس">⏺ ضبط</button><button id=brp title="توقف یا ادامه ضبط" style="display:none">⏸</button>
+<select id=wgs title="ابزارهای کمکی"><option value="">🧰 ابزارک‌ها<option value=clk>ساعت دیجیتال<option value=tm>تایمر<option value=sw>کرنومتر<option value=ca>ماشین‌حساب<option value=rul>خط‌کش<option value=pro>نقاله<option value=rn>انتخاب تصادفی</select>
+<button id=bfs title="تمام‌صفحه">⛶</button><button id=bhp title="راهنما">❓</button></header>
+<div id=tb></div></div><div id=top></div><div id=chips></div><div id=bw><canvas id=cv></canvas><div id=pb></div><div id=brand>✨ تخته هوشمند آموزشی · طراح: آرش شهبازیان</div></div>
+<div id=pn2><div class=ph><b id=ptt>همه ابزارها</b><button id=pbk>بازگشت ›</button><button id=pcl>بستن ×</button></div><input id=ps placeholder="جست‌وجو: خط‌کش، تایمر، ساعت…"><p class=hint id=hn>روی هر دسته بزنید تا ابزارهای آن باز شود؛ برای پیدا کردن سریع، جست‌وجو کنید.</p><div id=pls></div><div id=rsec style="display:none"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class=rg id=rar>📁 آرشیو فیلم‌ها و بازیابی</button><button class=rg id=rgd>راهنمای ضبط گوشی</button></div>
+<p class=hint>ابتدا فرمت و کیفیت را انتخاب کنید. اگر MP4 مستقیم پشتیبانی نشود، حالت خودکار WebM را انتخاب می‌کند؛ تبدیل اجباری نیست.</p>
+<select id=rfm><option value=auto>خودکار (پیشنهادی)<option value=webm>WebM مستقیم<option value=mp4>فقط MP4 مستقیم</select><select id=rq><option value=1.5>سبک – کم‌حجم<option value=3 selected>واضح – پیشنهادی برای تدریس<option value=6>عالی – حجم بیشتر</select>
+<p class=hint id=rinfo></p><h4>شروع ضبط اصلی — تا زمانی که خودتان توقف بزنید</h4>
+<div class=r3><button class=rb id=rm1 style="background:#fff6e0">تخته + صدای معلم</button><button class=rb id=rm2 style="background:#e5f5ff">فقط تصویر تخته</button><button class=rb id=rm3 style="background:#fde8f2">فقط صدای معلم</button></div>
+<h4>آزمون جداگانه — توقف خودکار پس از یک دقیقه</h4><div class=r2><button class=rb id=rt1 style="background:#fff6e0">آزمون با صدا</button><button class=rb id=rt2 style="background:#e5f5ff">آزمون تصویر</button></div>
+<p class=hint>برای تدریس طولانی دکمه ضبط اصلی را انتخاب کنید، نه آزمون ۶۰ ثانیه‌ای. صفحه را روشن نگه دارید. ضبط و دریافت فایل نیازی به اینترنت ندارند و هر ضبط پایان‌یافته در آرشیو همین دستگاه ذخیره می‌شود.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class=rg id=rmic>آزمایش میکروفون</button><button class=rg id=rpm>راهنمای مجوز</button></div><p class=hint id=rmi>برای بررسی مجوز و دریافت صدای میکروفون، آزمایش را بزنید.</p>
+<button class=rg id=rpst>درخواست نگهداری پایدار آرشیو</button></div></div><div id=rb><span id=rt>۰۰:۰۰</span>🔴<button id=rps>⏸</button><button id=rst>⏹ پایان</button></div><div id=po></div>
+<div id=ts></div><div id=wd><div><button id=wc>✖</button></div><div id=wb></div></div>
+<div id=rm><div><video id=rv controls></video><br><a id=rd download=teaching.webm>⬇ دانلود ضبط</a><button id=rx>بستن</button></div></div>
+<input type=file id=fp accept=application/pdf hidden><input type=file id=fi accept="image/*" multiple hidden><input type=file id=fj accept=".json,application/json" hidden><input type=file id=fword accept=".docx,.txt,.html,.htm,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden><input type=file id=fvideo accept="video/*,.mp4,.webm,.ogg,.mov" hidden>
+<div id="boardZoom" aria-label="بزرگ‌نمایی تخته"><button id="zoomIn" title="بزرگ‌نمایی صفحه">＋</button><button id="zoomOut" title="کوچک‌نمایی صفحه">−</button></div>
+<div id="videoOverlay" role="dialog" aria-modal="true" aria-label="پخش ویدیو" style="position:fixed;inset:0;z-index:26;display:none;align-items:center;justify-content:center;padding:12px;background:#17142dcc">
+ <div style="width:min(96vw,1100px);max-height:94dvh;background:#171528;border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+  <div style="display:flex;align-items:center;padding:10px 14px;color:#fff;background:linear-gradient(90deg,#263a70,#6544b5)"><b id="videoTitle" style="flex:1">🎬 پخش ویدیو</b><button id="videoClose" title="بستن" style="background:#ffffff2a;color:#fff;font-size:22px">× بستن</button></div>
+  <video id="videoPlayer" controls playsinline style="display:block;width:100%;max-height:80dvh;background:#000"></video>
+ </div>
+</div>
+<div id="wordOverlay" role="dialog" aria-modal="true" aria-labelledby="wordTitle">
+ <div id="wordBox">
+  <div class="wordHead"><b id="wordTitle">📝 ویرایشگر سند Word</b><button id="wordClose" title="بستن">×</button></div>
+  <div class="wordTools">
+   <button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button>
+   <button data-cmd="justifyRight">راست‌چین</button><button data-cmd="justifyCenter">وسط‌چین</button><button data-cmd="insertUnorderedList">فهرست</button>
+   <button id="wordPrint">چاپ</button><button id="wordSave">ذخیره Word</button>
+  </div>
+  <div id="wordHint">فایل DOCX را باز کنید، متن را ویرایش کنید و نسخه ویرایش‌شده را با قالب قابل بازشدن در Word ذخیره کنید.</div>
+  <div id="wordEditor" contenteditable="true" spellcheck="true"><h2>سند جدید</h2><p>متن خود را اینجا بنویسید…</p></div>
+ </div>
+</div>
+<div id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+ <div id="guideBox">
+  <div class="guideHead"><h2 id="guideTitle">📚 راهنمای تدریس آنلاین</h2><button class="guideClose" id="guideClose" aria-label="بستن">×</button></div>
+  <div class="guideCards">
+   <section class="guideCard"><h3><span>💚</span> راهنمای استفاده در شاد</h3><ol class="guideSteps">
+    <li>وارد کلاس مجازی شاد شوید.</li><li>لینک تخته هوشمند را در مرورگر باز کنید.</li><li>در صورت پشتیبانی شاد، گزینه اشتراک‌گذاری صفحه را فعال کنید.</li><li>زبانه مرورگر مربوط به تخته هوشمند را انتخاب کنید.</li><li>اشتراک‌گذاری را آغاز کنید.</li><li>دانش‌آموزان نوشته‌ها و فعالیت‌های معلم را به‌صورت زنده مشاهده می‌کنند.</li>
+   </ol></section>
+   <section class="guideCard"><h3><span>🖥️</span> راهنمای استفاده در اسکای‌روم</h3><ol class="guideSteps">
+    <li>وارد سایت اسکای‌روم شوید و وارد حساب کاربری خود شوید.</li><li>یک اتاق کلاس ایجاد کنید یا وارد اتاق موجود شوید.</li><li>لینک تخته هوشمند را در یک زبانه جدید مرورگر باز کنید.</li><li>به کلاس اسکای‌روم برگردید.</li><li>گزینه اشتراک‌گذاری صفحه را انتخاب کنید.</li><li>زبانه مرورگر تخته هوشمند را انتخاب و اشتراک‌گذاری را آغاز کنید.</li><li>دانش‌آموزان با ورود به کلاس، نوشته‌های معلم را به‌صورت زنده مشاهده می‌کنند.</li>
+   </ol></section>
+  </div>
+  <div class="guideNotes"><b>نکات مهم</b><ul><li>در هر دو روش، تغییرات تخته معلم از طریق اشتراک‌گذاری صفحه نمایش داده می‌شود.</li><li>این روش به پایگاه داده جداگانه برای تخته نیاز ندارد.</li><li>مشاهده زنده به معنای امکان نوشتن هم‌زمان دانش‌آموزان روی تخته نیست.</li><li>امکان اشتراک‌گذاری صفحه به نسخه، مرورگر و دستگاه مورد استفاده بستگی دارد.</li><li><b>توجه:</b> اگر گزینه اشتراک‌گذاری صفحه در شاد در دسترس نباشد، این قابلیت در نسخه یا دستگاه مورد استفاده پشتیبانی نمی‌شود؛ از روش جایگزین مورد تأیید شاد استفاده کنید.</li></ul></div>
+  <div class="guideActions"><button class="guideBack" id="guideBack">↩ بازگشت به تخته</button></div>
+ </div>
+</div>
+<button id="repairMenuBtn" type="button">⚙️ امکانات تکمیلی</button>
+<div id="repairPanel" role="dialog" aria-modal="true" aria-label="امکانات تکمیلی">
+ <div class="rpbox">
+  <div class="head"><h2>⚙️ امکانات تخته هوشمند</h2><button id="repairClose" style="width:auto">✕ بستن</button></div>
+  <h3>فایل و جلسه</h3>
+  <div class="rpgrid">
+   <button id="repairSave">💾 ذخیره جلسه</button>
+   <button id="repairRestore">♻️ بازیابی جلسه</button>
+   <button id="repairOpen">📂 بازکردن فایل جلسه</button>
+  </div>
+  <p class="note">جلسه به‌صورت فایل پشتیبان JSON ذخیره می‌شود. برای بازیابی، فایل JSON را انتخاب کنید.</p>
+  <h3>قلم و پاک‌کن</h3>
+  <div class="rpgrid">
+   <label>نوع قلم<select id="repairPen"><option value="pen">قلم معمولی</option><option value="mk">ماژیک</option><option value="hl">هایلایتر</option><option value="cal">خوش‌نویسی</option></select></label>
+   <label>اندازه پاک‌کن<select id="repairEraseSize"><option value="12">کوچک</option><option value="18" selected>متوسط</option><option value="28">بزرگ</option></select></label>
+  </div>
+  <p class="note">یکی از سه اندازه پاک‌کن را انتخاب کنید. پاک‌کن به شکل دایره روی تخته حرکت می‌کند و اشیای لمس‌شده را پاک می‌کند. ابزار متن همچنان در نوار اصلی تخته در دسترس است.</p>
+  <h3>صفحه و جدول</h3>
+  <div class="rpgrid">
+   <label>نسبت صفحه<select id="repairRatio"><option value="16/9">افقی ۱۶:۹</option><option value="9/16">عمودی ۹:۱۶</option><option value="4/3">۴:۳</option><option value="auto">اندازه آزاد</option></select></label>
+   <label>اندازه چاپ PDF<select id="repairPaper"><option value="A4">A4</option><option value="A3">A3</option><option value="Letter">Letter</option><option value="auto">اندازه فعلی</option></select></label>
+   <button id="repairApply">اعمال اندازه صفحه</button>
+   <button id="repairTwo">📖 نمایش دوصفحه‌ای</button>
+  </div>
+  <p class="note">این پنل امکانات تکمیلی تخته را در یک جا جمع کرده است. تغییر نسبت صفحه روی اندازه بوم اثر می‌گذارد و برای نمایش دوصفحه‌ای باید کتاب PDF بارگذاری شده باشد.</p>
+ </div>
+</div>
+<script>
+const $=s=>document.querySelector(s),cv=$('#cv'),cx=cv.getContext('2d'),dpr=devicePixelRatio||1,F=t=>t=='pen'||t=='hl'||t=='mk'||t=='cal';
+let S={1:[]},BG={},pg=1,np=1,objs=S[1],H=[],R=[],tool='pen',col='#1b2a4e',lw=4,bgk='white',V={x:0,y:0,z:1},cur,sel,pdf,dn,hs,ls,lkd=1,tg,two,fh,sn,opa=1,ft=[],ov,lp0,cal,sm,big,ptr=new Map(),pc,wi,mr,ch=[],ms,sto,eraseRadius=18,erasePoint=0;
+const toast=m=>{const t=$('#ts');t.textContent=m;t.style.opacity=1;clearTimeout(t.h);t.h=setTimeout(()=>t.style.opacity=0,2400)};
+const P=e=>({x:(e.offsetX-V.x)/V.z,y:(e.offsetY-V.y)/V.z}),vc=()=>({x:(cv.width/dpr/2-V.x)/V.z,y:(cv.height/dpr/2-V.y)/V.z});
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),fm=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const ps=()=>{H.push(objs.slice());R=[]},cln=o=>({...o,p:o.p&&o.p.slice()});
+const js=()=>(S[pg]=objs,JSON.stringify({S,pg,np,bg:bgk},(k,v)=>k=='el'?void 0:v));
+const sv=()=>{clearTimeout(sto);sto=setTimeout(()=>{try{localStorage.setItem('sb',js())}catch(e){}},700)};
+const bp=()=>{try{const a=new AudioContext,o=a.createOscillator();o.connect(a.destination);o.start();setTimeout(()=>o.stop(),800)}catch(e){}};
+function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+function rs(){const box=$('#bw'),r=box.getBoundingClientRect(),keepTop=box.scrollTop,keepLeft=box.scrollLeft;let logicalW=r.width,logicalH=r.height;
+if(pdf){logicalW=Math.max(r.width,(two?1820:900)*V.z+24);const ph=Math.max(BG[pg]?.hh||0,(two&&BG[pg+1]?.hh)||0);logicalH=Math.max(r.height,ph*V.z+24)}
+cv.width=logicalW*dpr;cv.height=logicalH*dpr;cv.style.width=logicalW+'px';cv.style.height=logicalH+'px';draw();box.scrollTop=keepTop;box.scrollLeft=keepLeft}
+function bgd(){const z=V.z,x0=-V.x/z,y0=-V.y/z,x1=x0+cv.width/dpr/z,y1=y0+cv.height/dpr/z,s=40;cx.fillStyle='#fff';cx.fillRect(x0,y0,x1-x0,y1-y0);
+if(bgk=='white'||s*z<6)return;cx.strokeStyle='#cfd8ea';cx.fillStyle='#9fb0d0';cx.lineWidth=1/z;cx.beginPath();
+for(let y=Math.floor(y0/s)*s;y<y1;y+=s){if(bgk=='dots')for(let x=Math.floor(x0/s)*s;x<x1;x+=s)cx.fillRect(x-1.5/z,y-1.5/z,3/z,3/z);else{cx.moveTo(x0,y);cx.lineTo(x1,y)}}
+if(bgk=='grid')for(let x=Math.floor(x0/s)*s;x<x1;x+=s){cx.moveTo(x,y0);cx.lineTo(x,y1)}cx.stroke()}
+function dr(o){const p=o.p;cx.save();cx.strokeStyle=cx.fillStyle=o.c;cx.lineWidth=o.w;cx.lineCap=cx.lineJoin='round';cx.globalAlpha=o.al||1;
+if(o.h!=null){cx.translate(o.x+o.w/2,o.y+o.h/2);cx.rotate(o.a||0);cx.translate(-o.w/2,-o.h/2);cx.lineWidth=1.5;
+if(o.t=='img'){if(o.el.complete&&o.el.naturalWidth){const c=o.cr||[0,0,0,0],nw=o.el.naturalWidth,nh=o.el.naturalHeight;cx.drawImage(o.el,c[0]*nw,c[1]*nh,(1-c[0]-c[2])*nw,(1-c[1]-c[3])*nh,0,0,o.w,o.h)}}
+else if(o.t=='mp')mpd(o);else if(o.t=='cov'){cx.fillStyle=o.c;cx.fillRect(0,0,o.w,o.h)}else if(o.t=='rul'){cx.fillStyle='rgba(20,184,166,.3)';cx.fillRect(0,0,o.w,o.h);cx.strokeRect(0,0,o.w,o.h);cx.beginPath();for(let i=0;i*10<=o.w;i++){cx.moveTo(i*10,0);cx.lineTo(i*10,i%10?i%5?7:12:18)}cx.stroke();cx.fillStyle=o.c;cx.font='13px sans-serif';cx.textAlign='center';for(let i=0;i*100<=o.w;i++)cx.fillText(fa(i),i*100,34)}
+else{const r=o.w/2,y=o.h-5;cx.fillStyle='rgba(139,92,246,.2)';cx.beginPath();cx.arc(r,y,r,Math.PI,0);cx.closePath();cx.fill();cx.stroke();cx.beginPath();for(let d=0;d<=180;d+=5){const t=d*Math.PI/180,l=d%10?8:14;cx.moveTo(r+r*Math.cos(t),y-r*Math.sin(t));cx.lineTo(r+(r-l)*Math.cos(t),y-(r-l)*Math.sin(t))}cx.stroke();cx.fillStyle=o.c;cx.font='11px sans-serif';cx.textAlign='center';for(let d=0;d<=180;d+=30){const t=d*Math.PI/180;cx.fillText(fa(d),r+(r-28)*Math.cos(t),y-(r-28)*Math.sin(t)+4)}}}
+else if(o.t=='txt'){cx.font=o.s+'px Vazirmatn,Tahoma';cx.direction=o.f?'ltr':'rtl';cx.textAlign='right';cx.textBaseline='top';o.q.split('\n').forEach((l,i)=>cx.fillText(l,o.x,o.y+i*o.s*1.4))}
+else{if(o.t=='cal'){for(let i=2;i<p.length;i+=2){const a=Math.atan2(p[i+1]-p[i-1],p[i]-p[i-2]);cx.lineWidth=o.w*(.25+1.4*Math.abs(Math.sin(a-.8)));cx.beginPath();cx.moveTo(p[i-2],p[i-1]);cx.lineTo(p[i],p[i+1]);cx.stroke()}cx.restore();return}if(o.t=='hl')cx.globalAlpha*=.35;cx.beginPath();
+if(F(o.t)){cx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2){if(o.sm&&i<p.length-2)cx.quadraticCurveTo(p[i],p[i+1],(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2);else cx.lineTo(p[i],p[i+1])}if(p.length<4)cx.lineTo(p[0]+.1,p[1])}
+else{const[a,b,c,d]=p;if(o.t=='rect')cx.rect(a,b,c-a,d-b);else if(o.t=='tbl'){cx.rect(a,b,c-a,d-b);for(let i=1;i<o.r;i++){cx.moveTo(a,b+(d-b)*i/o.r);cx.lineTo(c,b+(d-b)*i/o.r)}for(let i=1;i<o.k;i++){cx.moveTo(a+(c-a)*i/o.k,b);cx.lineTo(a+(c-a)*i/o.k,d)}}else if(o.t=='ply'){const q=Math.hypot(c-a,d-b),a0=Math.atan2(d-b,c-a);for(let i=0;i<o.n;i++){const t=a0+i*6.2832/o.n,x=a+q*Math.cos(t),y=b+q*Math.sin(t);i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.closePath()}else if(o.t=='cmp'){cx.arc(a,b,Math.hypot(c-a,d-b),0,6.3);cx.moveTo(a,b);cx.lineTo(c,d)}else if(o.t=='ell')cx.ellipse((a+c)/2,(b+d)/2,Math.abs(c-a)/2,Math.abs(d-b)/2,0,0,6.3);
+else if(o.t=='tri'){cx.moveTo((a+c)/2,b);cx.lineTo(c,d);cx.lineTo(a,d);cx.closePath()}
+else{cx.moveTo(a,b);cx.lineTo(c,d);if(o.t=='arrow'){const t=Math.atan2(d-b,c-a),h=10+o.w*2;cx.moveTo(c,d);cx.lineTo(c-h*Math.cos(t-.5),d-h*Math.sin(t-.5));cx.moveTo(c,d);cx.lineTo(c-h*Math.cos(t+.5),d-h*Math.sin(t+.5))}}}
+cx.stroke()}cx.restore()}
+function draw(){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.setTransform(dpr*V.z,0,0,dpr*V.z,V.x*dpr,V.y*dpr);bgd();
+const g=BG[pg];if(g)cx.drawImage(g,0,0,g.ww,g.hh);const g2=two&&BG[pg+1];if(g2)cx.drawImage(g2,920,0,g2.ww,g2.hh);if(fh&&fh.n==pg){cx.fillStyle='rgba(250,204,21,.5)';cx.fillRect(fh.x-2,fh.y-2,fh.w+4,fh.h+4)}objs.forEach(dr);if(cur)dr(cur);
+if(sel){const b=bb(sel);cx.save();cx.strokeStyle='#8b5cf6';cx.setLineDash([6/V.z,4/V.z]);cx.lineWidth=2/V.z;cx.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);cx.restore()}
+const nw=Date.now();ft=ft.filter(o=>o.te>nw);ft.forEach(o=>dr({...o,al:(o.te-nw)/o.d}));
+if(ov){cx.save();cx.setTransform(dpr,0,0,dpr,0,0);
+if(tool=='las'){cx.fillStyle='rgba(239,68,68,.9)';cx.shadowColor='#f00';cx.shadowBlur=18;cx.beginPath();cx.arc(ov.x,ov.y,9,0,6.3);cx.fill()}
+else if(tool=='spot'){cx.fillStyle='rgba(15,10,40,.75)';cx.beginPath();cx.rect(0,0,cv.width/dpr,cv.height/dpr);cx.arc(ov.x,ov.y,90,0,6.3,true);cx.fill('evenodd')}
+else if(tool=='lens'){cx.beginPath();cx.arc(ov.x,ov.y-110,80,0,6.3);cx.save();cx.clip();cx.drawImage(cv,(ov.x-40)*dpr,(ov.y-40)*dpr,80*dpr,80*dpr,ov.x-80,ov.y-190,160,160);cx.restore();cx.strokeStyle='#7b5cf0';cx.lineWidth=3;cx.stroke()}
+cx.restore()}
+if(tool==='era'&&erasePoint){cx.save();cx.setTransform(dpr,0,0,dpr,0,0);cx.beginPath();cx.arc(erasePoint.x,erasePoint.y,eraseRadius*V.z,0,Math.PI*2);cx.strokeStyle='#e11d48';cx.lineWidth=2;cx.setLineDash([4,3]);cx.stroke();cx.restore()}
+if(ft.length)requestAnimationFrame(draw)}
+function bb(o){if(o.t=='ply'||o.t=='cmp'){const q=Math.hypot(o.p[2]-o.p[0],o.p[3]-o.p[1]);return[o.p[0]-q,o.p[1]-q,o.p[0]+q,o.p[1]+q]}if(o.h!=null){const a=o.a||0,s=Math.abs(Math.sin(a)),k=Math.abs(Math.cos(a)),hx=(o.w*k+o.h*s)/2,hy=(o.w*s+o.h*k)/2,mx=o.x+o.w/2,my=o.y+o.h/2;return[mx-hx,my-hy,mx+hx,my+hy]}
+if(o.t=='txt'){cx.font=o.s+'px Vazirmatn,Tahoma';const L=o.q.split('\n'),w=Math.max(...L.map(l=>cx.measureText(l).width));return[o.x-w,o.y,o.x,o.y+L.length*o.s*1.4]}
+const xs=o.p.filter((_,i)=>i%2==0),ys=o.p.filter((_,i)=>i%2);return[Math.min(...xs)-o.w,Math.min(...ys)-o.w,Math.max(...xs)+o.w,Math.max(...ys)+o.w]}
+function mv(o,dx,dy){if(o.x!=null){o.x+=dx;o.y+=dy}else o.p=o.p.map((v,i)=>v+(i%2?dy:dx))}
+function sc(o,f){const b=bb(o),mx=(b[0]+b[2])/2,my=(b[1]+b[3])/2;
+if(o.h!=null){o.x=mx+(o.x-mx)*f;o.y=my+(o.y-my)*f;o.w*=f;o.h*=f}else if(o.t=='txt')o.s*=f;else o.p=o.p.map((v,i)=>i%2?my+(v-my)*f:mx+(v-mx)*f)}
+function ht(o,q,r){if(F(o.t)){for(let i=0;i<o.p.length;i+=2)if(Math.hypot(o.p[i]-q.x,o.p[i+1]-q.y)<r+o.w)return 1;return 0}
+const b=bb(o);return q.x>b[0]-r&&q.x<b[2]+r&&q.y>b[1]-r&&q.y<b[3]+r}
+function er(q){const n=objs.filter(o=>!ht(o,q,eraseRadius));if(n.length<objs.length){objs.splice(0,objs.length,...n);sel=0;draw()}}
+function zm(f,ax=cv.width/dpr/2,ay=cv.height/dpr/2){const z=Math.max(.2,Math.min(5,V.z*f)),k=z/V.z;V.x=ax-(ax-V.x)*k;V.y=ay-(ay-V.y)*k;V.z=z;if(pdf)rs();else draw()}
+const und=()=>{if(!H.length)return;R.push(objs.slice());objs.splice(0,objs.length,...H.pop());sel=0;draw();sv()},
+rdo=()=>{if(!R.length)return;H.push(objs.slice());objs.splice(0,objs.length,...R.pop());sel=0;draw();sv()};
+function st(k){if(k=='tbl'){const q=(prompt('تعداد سطر×ستون (مثال: 3x4):','3x4')||'3x3').split(/[x×*]/);tg={r:+q[0]||3,k:+q[1]||3}}if(k=='ply')tg={n:Math.max(3,Math.min(12,+prompt('تعداد ضلع‌ها (۳ تا ۱۲):','5')||5))};tool=k;cur=0;if(k!='sel')sel=0;document.querySelectorAll('#tb [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k==k));cv.style.cursor=k=='hand'?'grab':'crosshair';if(k!='spot')ov=0;upd();draw()}
+/* رسم و اشاره‌گر */
+cv.onpointerdown=e=>{$('#po').style.display='none';cv.setPointerCapture(e.pointerId);const q=P(e);dn=1;if(e.isPrimary)ptr.clear();ptr.set(e.pointerId,{x:e.offsetX,y:e.offsetY});if(ptr.size>1){cur=0;hs=0;return}
+if(tool=='las'||tool=='spot'||tool=='lens'){ov={x:e.offsetX,y:e.offsetY};return draw()}if(tool=='trl')return lp0=q;
+if(tool=='drop'){dn=0;const d=cx.getImageData(e.offsetX*dpr,e.offsetY*dpr,1,1).data;col='#'+[...d].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('');$('#cc').value=col;st('pen');return toast('رنگ انتخاب شد 🎨')}
+if(tool=='hand')return hs={x:e.clientX,y:e.clientY,a:V.x,b:V.y};
+if(tool=='sel'){sel=0;for(let i=objs.length;i--;){const b=bb(objs[i]);if(q.x>=b[0]&&q.x<=b[2]&&q.y>=b[1]&&q.y<=b[3]){ps();sel=objs[i]=cln(objs[i]);break}}ls=q;return draw()}
+if(tool=='txt'){dn=0;const s=prompt('متن را بنویسید:');if(s){ps();objs.push({t:'txt',q:s,x:q.x,y:q.y,c:col,s:lw*3+14,w:1});draw();sv()}return}
+if(tool=='fx'){dn=0;const v=prompt('فرمول (مثال: x^2+3/4 یا sqrt(9)):');if(v){ps();objs.push({t:'txt',f:1,q:fxs(v),x:q.x,y:q.y,c:col,s:lw*3+14,w:1});draw();sv()}return}
+if(tool=='era'){ps();erasePoint={x:q.x,y:q.y};er(q);return draw()}
+const T=tool=='fad'?'pen':tool=='pen'&&cal?'cal':tool;cur={...((T=='tbl'||T=='ply')&&tg),t:T,c:col,al:opa,sm,w:lw*(T=='hl'?3:T=='mk'?1.8:1)*(big?2.5:1),p:F(T)?[q.x,q.y]:[q.x,q.y,q.x,q.y]};draw()};
+cv.onpointermove=e=>{if(ptr.has(e.pointerId))ptr.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+if(ptr.size==2){if(lkd&&tool!='hand'&&tool!='sel')return;const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};if(pc){V.x+=m.x-pc.m.x;V.y+=m.y-pc.m.y;zm(d/pc.d,m.x,m.y)}pc={d,m};return}
+if(!dn)return;const q=P(e);if(tool=='las'||tool=='spot'||tool=='lens'){ov={x:e.offsetX,y:e.offsetY};return draw()}
+if(tool=='trl'){ft.push({t:'pen',c:'#ef4444',w:6,p:[lp0.x,lp0.y,q.x,q.y],te:Date.now()+700,d:700});lp0=q;return draw()}
+if(tool=='hand'){if(hs){V.x=hs.a+e.clientX-hs.x;V.y=hs.b+e.clientY-hs.y;draw()}return}
+if(tool=='sel'){if(sel){mv(sel,q.x-ls.x,q.y-ls.y);ls=q;draw()}return}
+if(tool=='era'){erasePoint={x:q.x,y:q.y};er(q);return draw()}
+if(!cur)return;if(F(cur.t))cur.p.push(q.x,q.y);else{cur.p[2]=q.x;cur.p[3]=q.y}draw()};
+cv.onpointerup=cv.onpointercancel=e=>{const w2=ptr.size>1;ptr.delete(e.pointerId);pc=0;if(w2){dn=0;return}dn=0;hs=0;if(tool=='era')erasePoint=0;if(tool=='las'||tool=='lens')ov=0;if(cur&&tool=='fad'){ft.push({...cur,te:Date.now()+2500,d:2500});cur=0}else if(cur){ps();objs.push(sn&&cur.t=='pen'?snp(cur):cur);cur=0;sv()}else if(tool=='sel'||tool=='era')sv();draw()};
+cv.onwheel=e=>{e.preventDefault();if(lkd&&tool!='hand'&&tool!='sel')return;zm(e.deltaY<0?1.1:.9,e.offsetX,e.offsetY)};
+/* صفحات و PDF */
+async function go(n){n=Math.max(1,Math.min(np,n|0||1));S[pg]=objs;fh=0;pg=n;objs=S[n]=S[n]||[];H=[];R=[];sel=0;
+if(pdf){await rp(n);if(two&&n<np)await rp(n+1)}
+$('#pn').value=n;$('#pb').style.display=np>1?'flex':'none';$('#pt').textContent='/ '+np;if(pdf){const box=$('#bw'),r=box.getBoundingClientRect(),pageW=two?1820:900,pageH=Math.max(BG[n]?.hh||0,(two&&BG[n+1]?.hh)||0);const fitW=Math.max(.1,(r.width-32)/pageW),fitH=Math.max(.1,(r.height-32)/Math.max(1,pageH));V.z=Math.min(1,fitW,fitH);V.x=(r.width-pageW*V.z)/2;V.y=(r.height-pageH*V.z)/2;rs()}draw();sv()}
+async function lp(){if(window.pdfjsLib)return;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+$('#fp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;toast('در حال بارگذاری کتاب…');
+try{await lp();pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;S={};BG={};objs=S[1]=[];pg=1;np=pdf.numPages;await go(1);$('#pdfClose').style.display='block';toast('کتاب بارگذاری شد ('+fa(np)+' صفحه) ✅')}
+catch(x){pdf=0;toast('خطا در بارگذاری PDF؛ اینترنت یا فایل را بررسی کنید ❌')}};
+function mi(src,d){const im=new Image;im.onload=()=>{const k=Math.min(1,400/im.width),c=vc();ps();objs.push({t:'img',src,el:im,x:c.x-im.width*k/2+d,y:c.y-im.height*k/2+d,w:im.width*k,h:im.height*k});draw();sv()};im.onerror=()=>toast('تصویر قابل‌خواندن نیست ❌');im.src=src}
+$('#fi').onchange=e=>{[...e.target.files].forEach((f,i)=>{const r=new FileReader;r.onload=()=>mi(r.result,i*30);r.readAsDataURL(f)});e.target.value='';st('sel')};
+/* ذخیره و بازکردن */
+function ld(d){S=d.S||{1:[]};for(const k in S)S[k].forEach(o=>{if(o.t=='img'){o.el=new Image;o.el.onload=draw;o.el.src=o.src}});
+np=d.np||1;pg=d.pg||1;objs=S[pg]=S[pg]||[];bgk=d.bg||'white';$('#bgs').value=bgk;pdf=0;BG={};H=[];R=[];sel=0;$('#pn').value=pg;$('#pb').style.display=np>1?'flex':'none';$('#pt').textContent='/ '+np;draw()}
+if(!$('#pdfClose')){document.body.insertAdjacentHTML('beforeend','<button id="pdfClose" title="بستن کتاب PDF" style="display:none;position:fixed;top:76px;left:14px;z-index:24;background:#fee2e2;color:#991b1b;border-radius:12px;padding:9px 14px;box-shadow:0 4px 14px #0002">✕ بستن PDF</button>');}
+$('#pdfClose').onclick=()=>{pdf=0;BG={};pg=1;np=1;objs=S[1]=S[1]||[];$('#pb').style.display='none';$('#pdfClose').style.display='none';$('#pn').value=1;$('#pt').textContent='/ 1';draw();toast('کتاب PDF بسته شد؛ به تخته برگشتید')};
+$('#bbp').onclick=()=>$('#fp').click();$('#bbi').onclick=()=>$('#fi').click();$('#bbo').onclick=()=>$('#fj').click();
+$('#bbs').onclick=()=>{const s=sel;sel=0;draw();cv.toBlob(b=>{dl(b,'board.png');toast('تصویر ذخیره شد ✅')});sel=s;draw()};
+$('#bbj').onclick=()=>{dl(new Blob([js()],{type:'application/json'}),'smartboard-project.json');toast('پروژه ذخیره شد ✅')};
+$('#fj').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{const raw=typeof f.text==='function'?await f.text():await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(f)});const d=JSON.parse(raw);if(!d||!d.S||typeof d.S!=='object')throw new Error('ساختار فایل جلسه معتبر نیست');ld(d);toast('جلسه با موفقیت باز شد ✅')}catch(x){console.error(x);toast('بازکردن جلسه ناموفق بود؛ فایل JSON معتبر انتخاب کنید ❌')}};
+$('#bfs').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){toast('حالت تمام‌صفحه در این مرورگر پشتیبانی نمی‌شود')}};
+$('#bhp').onclick=()=>alert('راهنما:\n• قلم، ماژیک و هایلایتر: نوشتن با انگشت، قلم نوری یا ماوس\n• پاک‌کن: حذف خط یا شکلی که لمس می‌کنید\n• 👆 انتخاب: جابه‌جایی؛ کلید + و - تغییر اندازه، Delete حذف\n• ✋ دست یا چرخ ماوس: حرکت و بزرگ‌نمایی\n• Ctrl+Z و Ctrl+Y: بازگشت و تکرار\n• تغییرات خودکار ذخیره می‌شوند');
+/* ابزارک‌ها */
+function wg(k){clearInterval(wi);const b=$('#wb'),o=()=>$('#o'),big='<div id=o class=big>';$('#wd').style.display=k?'block':'none';if(!k)return;b.dataset.k=k;if(W2[k])return W2[k](b);
+if(k=='clk'){b.innerHTML=big+'</div>';const f=()=>o().textContent=new Date().toLocaleTimeString('fa-IR');f();wi=setInterval(f,1000)}
+else if(k=='tm'){b.innerHTML='<input id=mi type=number value=5 min=1> دقیقه <button id=g>▶ شروع</button>'+big+'۰۰:۰۰</div>';
+$('#g').onclick=()=>{clearInterval(wi);let s=Math.round($('#mi').value*60);const f=()=>{o().textContent=fa(fm(s));if(s--<=0){clearInterval(wi);bp();toast('⏰ زمان تمام شد')}};f();wi=setInterval(f,1000)}}
+else if(k=='sw'){b.innerHTML=big+'۰۰:۰۰</div><button id=g>▶ شروع/توقف</button> <button id=z>↺ صفر</button>';let t0=0,ac=0,on=0;
+const f=()=>o().textContent=fa(fm((ac+(on?Date.now()-t0:0))/1000|0));$('#g').onclick=()=>{on?(ac+=Date.now()-t0,on=0):(t0=Date.now(),on=1)};$('#z').onclick=()=>{ac=0;on=0;f()};wi=setInterval(f,200)}
+else if(k=='ca'){b.innerHTML='<input id=o dir=ltr readonly style="font-size:22px;text-align:left"><div class=cg>'+'789/456*123-0.=+'.split('').map(c=>'<button>'+c+'</button>').join('')+'<button>C</button><button>(</button><button>)</button></div>';
+b.querySelectorAll('.cg button').forEach(x=>x.onclick=()=>{const v=x.textContent,i=o();if(v=='C')i.value='';else if(v=='='){try{if(!/^[\d+\-*/.() ]+$/.test(i.value))throw 0;i.value=+(Function('return '+i.value)()).toFixed(8)}catch(e){i.value='خطا'}}else i.value=(i.value=='خطا'?'':i.value)+v})}
+else{b.innerHTML='<textarea id=ns rows=4 placeholder="نام‌ها را خط‌به‌خط بنویسید؛ اگر خالی باشد عددی از ۱ تا ۳۰ انتخاب می‌شود"></textarea><button id=g>🎲 انتخاب</button>'+big+'</div>';
+$('#g').onclick=()=>{const L=$('#ns').value.split('\n').filter(x=>x.trim());o().textContent=L.length?L[Math.random()*L.length|0]:fa(1+Math.random()*30|0)}}}
+$('#wgs').onchange=e=>{const v=e.target.value;if(v=='rul'||v=='pro'){ins(v);e.target.value='';wg('')}else wg(v)};$('#wc').onclick=()=>{wg('');$('#wgs').value=''};
+const SUP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹','-':'⁻',n:'ⁿ'};
+const fxs=v=>v.replace(/\^(-?\w)/g,(m,a)=>[...a].map(c=>SUP[c]||c).join('')).replace(/sqrt\(/g,'√(').replace(/pi/g,'π').replace(/\*/g,'×').replace(/(\w+)\/(\w+)/g,'$1⁄$2');
+function ins(k){const c=vc(),w=k=='rul'?500:k=='cov'?400:300,h=k=='rul'?60:k=='cov'?240:160;ps();objs.push(sel={t:k,c:k=='cov'?'#6d4bd1':'#1b2a4e',x:c.x-w/2,y:c.y-h/2,w,h,a:0});st('sel');sv()}
+function act(k){if(!sel)return toast('ابتدا با ابزار 👆 یک شیء را انتخاب کنید');ps();const i=objs.indexOf(sel);sel=objs[i]=cln(sel);
+if(k=='d'){objs.splice(i,1);sel=0}else if(k=='f')objs.push(objs.splice(i,1)[0]);else if(k=='b')objs.unshift(objs.splice(i,1)[0]);
+else if(k=='r'){if(sel.h!=null)sel.a=(sel.a||0)+Math.PI/12;else toast('چرخش برای تصویر، خط‌کش و نقاله است')}else if(k=='x'){const n=Math.min(20,+prompt('تعداد نسخه:','3')||1);for(let i=1;i<=n;i++){const q=cln(sel);mv(q,30*i,30*i);objs.push(q)}}else sc(sel,k=='g'?1.1:.9);draw();sv()}
+async function fnd(){if(!pdf)return toast('ابتدا کتاب PDF را بارگذاری کنید');const q=prompt('عبارت جست‌وجو در کتاب:');if(!q)return;toast('در حال جست‌وجو…');
+for(let i=1;i<=np;i++){const n=(pg+i-1)%np+1,p=await pdf.getPage(n),it=(await p.getTextContent()).items;if(it.map(x=>x.str).join(' ').includes(q)){await go(n);const m=it.find(x=>x.str.includes(q));if(m){const v=p.getViewport({scale:1}),k=900/v.width;fh={n,x:m.transform[4]*k,y:(v.height-m.transform[5]-m.height)*k,w:m.width*k,h:m.height*k}}draw();return toast('یافت شد: صفحه '+fa(n))}}toast('موردی یافت نشد')}
+async function rp(n){if(BG[n])return;const p=await pdf.getPage(n),v0=p.getViewport({scale:1}),k=900/v0.width,c=document.createElement('canvas'),v=p.getViewport({scale:k*2});c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;c.ww=900;c.hh=v0.height*k;BG[n]=c}
+async function dbl(b){if(!pdf)return toast('نمایش دوصفحه‌ای مخصوص کتاب PDF است');two=!two;b.classList.toggle('on',two);await go(pg)}
+const tgl=b=>{sn=!sn;b.classList.toggle('on',sn);toast(sn?'تبدیل خودکار شکل روشن شد':'تبدیل خودکار شکل خاموش شد')};
+function crop(){if(!sel||sel.t!='img')return toast('ابتدا یک تصویر را با ابزار 👆 انتخاب کنید');
+const v=(prompt('درصد برش از بالا، راست، پایین، چپ (مثال: 10,0,10,0):','10,10,10,10')||'').split(',').map(x=>Math.max(0,Math.min(45,+x||0))/100);if(v.length<4)return;
+ps();const o=sel=objs[objs.indexOf(sel)]=cln(sel),c=o.cr||[0,0,0,0],[t,r,b,l]=v,W=1-c[0]-c[2],Q=1-c[1]-c[3];
+o.cr=[c[0]+l*W,c[1]+t*Q,c[2]+r*W,c[3]+b*Q];o.x+=o.w*l;o.y+=o.h*t;o.w*=1-l-r;o.h*=1-t-b;draw();sv()}
+function snp(o){const p=o.p,n=p.length/2;if(n<8)return o;const x0=p[0],y0=p[1],x1=p[p.length-2],y1=p[p.length-1],L=Math.hypot(x1-x0,y1-y0),xs=p.filter((_,i)=>i%2==0),ys=p.filter((_,i)=>i%2),X0=Math.min(...xs),X1=Math.max(...xs),Y0=Math.min(...ys),Y1=Math.max(...ys),D=Math.hypot(X1-X0,Y1-Y0);
+if(L>.8*D&&L>30){let m=0;for(let i=0;i<n;i++)m=Math.max(m,Math.abs((x1-x0)*(y0-p[2*i+1])-(x0-p[2*i])*(y1-y0))/L);if(m<.05*L)return{...o,t:'line',p:[x0,y0,x1,y1]}}
+if(L<.25*D&&X1-X0>30&&Y1-Y0>30){const mx=(X0+X1)/2,my=(Y0+Y1)/2,rx=(X1-X0)/2,ry=(Y1-Y0)/2,e=Math.min(X1-X0,Y1-Y0)*.12;
+if(xs.every((x,i)=>{const u=((x-mx)/rx)**2+((ys[i]-my)/ry)**2;return u>.6&&u<1.5}))return{...o,t:'ell',p:[X0,Y0,X1,Y1]};
+if(xs.every((x,i)=>Math.min(Math.abs(x-X0),Math.abs(x-X1),Math.abs(ys[i]-Y0),Math.abs(ys[i]-Y1))<e))return{...o,t:'rect',p:[X0,Y0,X1,Y1]}}return o}
+/* نوار ابزار */
+const tb=$('#tb');
+[['pen','✏️','قلم'],['mk','🖊️','ماژیک'],['hl','🖍️','هایلایتر'],['era','🧽','پاک‌کن (حذف خط یا شکل)'],['sel','👆','انتخاب و جابه‌جایی'],['hand','✋','دست (حرکت روی تخته)'],['line','╱','خط مستقیم'],['arrow','➚','پیکان'],['ell','⬭','دایره و بیضی'],['rect','▭','مربع و مستطیل'],['tri','△','مثلث'],['ply','⬠','چندضلعی منتظم'],['txt','🔤','متن'],['fx','∑','فرمول ریاضی'],['tbl','▦','جدول'],['cmp','◎','پرگار (مرکز و شعاع)']]
+.forEach(([k,i,t])=>{const b=document.createElement('button');b.textContent=i;b.title=t;b.dataset.k=k;b.onclick=()=>st(k);tb.append(b)});
+tb.insertAdjacentHTML('beforeend','<input id=cc type=color value="#1b2a4e" title="رنگ دلخواه"><span id=sws style="display:flex;gap:4px"></span><input id=wr type=range min=1 max=30 value=4 title="ضخامت"><input id=op type=range min=10 max=100 value=100 title="شفافیت"><select id=bgs title="پس‌زمینه"><option value=white>سفید<option value=grid>شطرنجی<option value=lines>خط‌دار<option value=dots>نقطه‌ای</select><button id=bu title="بازگشت (Ctrl+Z)">↶</button><button id=br title="تکرار (Ctrl+Y)">↷</button><button id=bzi title="بزرگ‌نمایی">➕</button><button id=bzo title="کوچک‌نمایی">➖</button><button id=blk title="قفل بوم">🔓</button><button id=bpv title="صفحه قبل">▶</button><input id=pn type=number value=1 min=1 title="شماره صفحه"><span id=pt>/ 1</span><button id=bnx title="صفحه بعد">◀</button><button id=bcl title="پاک‌سازی تخته">🗑️</button>');
+['#1b2a4e','#14b8a6','#8b5cf6','#f97316','#ef4444','#facc15','#000000','#2563eb','#db2777','#16a34a','#0891b2','#7c3aed','#ea580c','#be123c','#65a30d','#0f766e','#9333ea','#64748b','#a16207','#ffffff'].forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.onclick=()=>{col=c;$('#cc').value=c};$('#sws').append(b)});
+[['g','⤢','بزرگ‌تر کردن شیء انتخاب‌شده'],['s','⤡','کوچک‌تر کردن شیء'],['r','🔄','چرخش شیء'],['f','⬆','آوردن به جلو'],['b','⬇','بردن به پشت'],['d','❌','حذف شیء انتخاب‌شده'],['q','🔍','جست‌وجو در PDF'],['2','📖','نمایش دوصفحه‌ای کتاب'],['c','✂️','برش تصویر انتخاب‌شده'],['n','✨','تبدیل خودکار خط‌های ساده به شکل منظم']].forEach(([k,i,t])=>{const b=document.createElement('button');b.textContent=i;b.title=t;b.onclick=()=>k=='q'?fnd():k=='2'?dbl(b):k=='c'?crop():k=='n'?tgl(b):act(k);tb.append(b)});
+$('#cc').oninput=e=>col=e.target.value;$('#wr').oninput=e=>lw=+e.target.value;$('#op').oninput=e=>opa=e.target.value/100;$('#bgs').onchange=e=>{bgk=e.target.value;draw();sv()};
+$('#bu').onclick=und;$('#br').onclick=rdo;$('#bzi').onclick=()=>zm(1.2);$('#bzo').onclick=()=>zm(1/1.2);
+$('#blk').onclick=e=>{lkd=!lkd;e.target.textContent=lkd?'🔒':'🔓';toast(lkd?'بوم قفل شد':'قفل بوم باز شد')};
+$('#bpv').onclick=()=>go(pg-(two?2:1));$('#bnx').onclick=()=>{if(pg==np&&!pdf)np++;go(pg+(two?2:1))};$('#pn').onchange=e=>go(+e.target.value);
+$('#bcl').onclick=()=>{if(confirm('کل تخته پاک شود؟')){ps();objs.length=0;sel=0;draw();sv();toast('تخته پاک شد')}};
+onkeydown=e=>{if(e.key==='Escape'&&$('#guideOverlay').style.display==='flex'){closeGuide();return}if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key,c=e.ctrlKey||e.metaKey;
+if(c&&k=='z'){e.preventDefault();und()}else if(c&&k=='y'){e.preventDefault();rdo()}
+else if(k=='Delete'&&sel){ps();objs.splice(objs.indexOf(sel),1);sel=0;draw();sv()}
+else if((k=='+'||k=='-')&&sel){ps();sel=objs[objs.indexOf(sel)]=cln(sel);sc(sel,k=='+'?1.1:.9);draw();sv()}};
+
+const Z=['#fff1d6','#e2f4ff','#fce7f3','#e5f7e9','#eee7ff','#ffe8dc','#e0f2f1','#fef9c3'],ck=id=>$(id).click(),pe=$('#po'),pnl=$('#pn2'),pp=()=>pe.style.display=pe.style.display=='block'?'none':'block';let oc=0;
+const W2={};
+const dm={classList:{toggle(){}}};
+const TL=[
+['نوشتن، پاک‌کردن و اشاره','✏️',[['pen','✏️','قلم',()=>{cal=big=0;st('pen');rc()}],['era','🧽','پاک‌کن',()=>st('era')],['mk','🖊️','ماژیک',()=>st('mk')],['hl','🖍️','هایلایت',()=>st('hl')],['clr','🎨','رنگ',()=>pe.style.display='block'],['txt','🔤','متن',()=>st('txt')],['big','🖐️','نوشتن درشت با انگشت',()=>{big=1;st('pen');rc()}],['cal','✒️','خوش‌نویس',()=>{cal=1;st('pen');rc()}],['hand','✋','انگشت',()=>st('hand')],['las','🔴','لیزر',()=>st('las')],['trl','☄️','رد لیزر',()=>st('trl')],['lens','🔍','ذره‌بین',()=>st('lens')],['spot','🔦','نورافکن',()=>st('spot')],['fad','🫧','قلم محو',()=>st('fad')],['cov','⬛','پوشاننده',()=>ins('cov')],['fx','➗','فرمول‌ساز',()=>st('fx')],['drop','💧','قطره‌چکان رنگ',()=>st('drop')]]],
+['شکل و ابزار هندسی','📐',[['line','╱','خط مستقیم',()=>st('line')],['arrow','➚','پیکان',()=>st('arrow')],['ell','⬭','دایره و بیضی',()=>st('ell')],['rect','▭','مربع و مستطیل',()=>st('rect')],['tri','△','مثلث',()=>st('tri')],['ply','⬠','چندضلعی',()=>st('ply')],['tbl','▦','جدول',()=>st('tbl')],['cmp','◎','پرگار',()=>st('cmp')],['rul','📏','خط‌کش',()=>ins('rul')],['pro','📐','نقاله',()=>ins('pro')]]],
+['زمان و محاسبه','⏱️',[['ca','🧮','ماشین‌حساب',()=>wg('ca')],['sw','⏱️','کرنومتر',()=>wg('sw')],['clk','🕐','ساعت دیجیتال',()=>wg('clk')]]],
+['کتاب، تصویر و ذخیره','📚',[['bk','📕','بارگذاری کتاب PDF',()=>ck('#bbp')],['fnd','🔎','جست‌وجو در کتاب',fnd],['dbl','📖','نمایش دوصفحه‌ای',()=>dbl(dm)],['pgn','➕','صفحه جدید',()=>{np++;go(np)}],['im','🖼️','افزودن تصویر',()=>ck('#bbi')],['crp','✂️','برش تصویر',crop],['bg','🗒️','پس‌زمینه و رنگ',()=>pe.style.display='block'],['png','💾','ذخیره PNG',()=>ck('#bbs')],['sp','📥','ذخیره پروژه',()=>ck('#bbj')],['op','📤','بازکردن پروژه',()=>ck('#bbo')],['rp','⏯️','توقف یا ادامه ضبط',()=>$('#brp').style.display=='none'?toast('ضبطی در حال انجام نیست'):ck('#brp')],['zi','➕','بزرگ‌نمایی',()=>zm(1.25)],['zo','➖','کوچک‌نمایی',()=>zm(.8)],['g','⤢','بزرگ‌تر کردن شیء',()=>act('g')],['s','⤡','کوچک‌تر کردن شیء',()=>act('s')],['r','🔄','چرخش شیء',()=>act('r')],['f','⬆️','آوردن به جلو',()=>act('f')],['b','⬇️','بردن به پشت',()=>act('b')],['d','❌','حذف شیء',()=>act('d')],['fs','⛶','تمام‌صفحه',()=>ck('#bfs')],['cl','🗑️','پاک‌سازی تخته',()=>ck('#bcl')],['hp','❓','راهنما',()=>ck('#bhp')]]]];
+function rpl(q=''){q=q.trim();const pl=$('#pls');pl.innerHTML='';TL.forEach(([n,e,L],ci)=>{const m=q?L.filter(t=>t[2].includes(q)):L;if(!m.length)return;const d=document.createElement('div'),op=q||ci==oc;d.className='cat'+(op?' open':'');d.innerHTML='<div class=ch2><span>'+e+'</span><b>'+n+'</b><small>'+fa(L.length)+' ابزار</small><span>'+(op?'⌃':'⌄')+'</span></div><div class=gr></div>';d.firstChild.onclick=()=>{oc=oc==ci?-1:ci;rpl($('#ps').value)};m.forEach((t,i)=>{const b=document.createElement('button');b.className='tl';b.style.background=Z[i%4];b.innerHTML='<i>'+t[1]+'</i>'+t[2];b.onclick=()=>{pnl.style.display='none';t[3]()};d.lastChild.append(b)});pl.append(d)})}
+$('#ps').oninput=e=>rpl(e.target.value);$('#pbk').onclick=()=>{oc=-1;$('#ps').value='';rpl()};$('#pcl').onclick=()=>pnl.style.display='none';
+[['und','↩️','برگشت',()=>und()],['rdo','↪️','جلو',()=>rdo()],0,['tools','🧰','ابزارها',()=>{rpl();pv(0)}],['cur','✏️','قلم',pp],['hand','☝️','انگشت',()=>st('hand')],['ere','🧽','پاک‌کن',()=>st('era')],['pdf','📖','کتاب درسی PDF',()=>ck('#bbp')],['img','🖼️','تصویر',()=>ck('#bbi')],['rec','⏺','ضبط',()=>R2.mr?stopRec():pv(1)],['guide','📘','راهنمای تدریس آنلاین',()=>openGuide()]].forEach((t,i)=>{if(!t){const x=document.createElement('span');x.className='sp';return $('#top').append(x)}const b=document.createElement('button');b.className='ti';b.id='ti_'+t[0];b.innerHTML='<i style="background:'+Z[i%4]+'">'+t[1]+'</i><span>'+t[2]+'</span>';b.onclick=t[3];$('#top').append(b)});
+function addQuickButton(id,icon,label,fn,afterId){const b=document.createElement('button');b.className='ti';b.id=id;b.title=label;b.innerHTML='<i style="background:#eee8ff">'+icon+'</i><span>'+label+'</span>';b.onclick=fn;const a=document.getElementById(afterId);if(a&&a.parentNode)a.insertAdjacentElement('afterend',b);else $('#top').append(b);return b}
+let quickAfter='ti_ere';
+[['quickPen','✏️','قلم',()=>st('pen')],['quickHighlighter','🖍️','هایلایت',()=>st('hl')],['quickObjectGrow','⤢','بزرگ‌کردن شیء',()=>act('g')],['quickObjectShrink','⤡','کوچک‌کردن شیء',()=>act('s')],['quickClear','🧹','پاک‌کردن کل تخته',()=>ck('#bcl')],['quickSettings','⚙️','تنظیمات رنگ، ضخامت و پس‌زمینه',()=>{pe.style.display='block'}],['quickFullscreen','⛶','تمام صفحه',()=>ck('#bfs')]].forEach(x=>{const b=addQuickButton(x[0],x[1],x[2],x[3],quickAfter);quickAfter=b.id});
+addQuickButton('ti_video','🎬','بازکردن ویدیو',()=>ck('#fvideo'),'ti_pdf');
+addQuickButton('ti_word','📝','Word و ویرایش',()=>ck('#fword'),'ti_video');
+const searchWrap=document.createElement('div');searchWrap.id='toolSearchWrap';searchWrap.innerHTML='<input id="toolSearchInput" type="search" placeholder="🔎 جست‌وجوی ابزار…" autocomplete="off"><div id="toolSearchResults"></div>';
+$('#ti_tools').insertAdjacentElement('afterend',searchWrap);
+const searchInput=$('#toolSearchInput'),searchResults=$('#toolSearchResults');
+function runQuickSearch(q){searchResults.innerHTML='';q=q.trim().toLocaleLowerCase('fa');if(!q){searchResults.style.display='none';return}const sr=searchInput.getBoundingClientRect();searchResults.style.top=(sr.bottom+6)+'px';searchResults.style.right=Math.max(8,window.innerWidth-sr.right)+'px';const matches=TL.flatMap(cat=>cat[2].map(t=>({t,cat:cat[0]}))).filter(x=>(x.t[2]+' '+x.cat).toLocaleLowerCase('fa').includes(q)).slice(0,12);if(!matches.length){const p=document.createElement('div');p.textContent='ابزاری پیدا نشد';p.style.cssText='padding:12px;color:#777';searchResults.append(p)}else matches.forEach(({t,cat})=>{const b=document.createElement('button');b.className='toolSearchItem';const i=document.createElement('i');i.textContent=t[1];const span=document.createElement('span');span.textContent=t[2]+' · '+cat;b.append(i,span);b.onclick=()=>{searchResults.style.display='none';searchInput.value='';pnl.style.display='none';t[3]()};searchResults.append(b)});searchResults.style.display='block'}
+searchInput.addEventListener('input',e=>runQuickSearch(e.target.value));searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchResults.style.display='none';searchInput.blur()}if(e.key==='Enter'){const b=searchResults.querySelector('button');if(b)b.click()}});document.addEventListener('click',e=>{if(!searchWrap.contains(e.target))searchResults.style.display='none'});
+$('#zoomIn').onclick=()=>zm(1.2);$('#zoomOut').onclick=()=>zm(1/1.2);
+pe.insertAdjacentHTML('afterbegin','<div class="settingsHead"><b>⚙️ تنظیمات تخته</b><button id="settingsClose">بستن ×</button></div>');$('#settingsClose').onclick=()=>pe.style.display='none';
+
+let wordFileName='سند-ویرایش‌شده';
+function loadExternalScript(url){return new Promise((resolve,reject)=>{const existing=[...document.scripts].find(x=>x.src===url);if(existing){if(window.mammoth)return resolve();existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return}const sc=document.createElement('script');sc.src=url;sc.onload=resolve;sc.onerror=reject;document.head.appendChild(sc)})}
+$('#wordClose').onclick=()=>{$('#wordOverlay').style.display='none'};
+function openWordEditor(){ $('#wordOverlay').style.display='flex';$('#wordEditor').focus() }
+$('#fvideo').onchange=e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const u=URL.createObjectURL(file);$('#videoPlayer').src=u;$('#videoTitle').textContent='🎬 '+file.name;$('#videoOverlay').style.display='flex';$('#videoPlayer').play().catch(()=>{});};
+function closeVideo(){const v=$('#videoPlayer');v.pause();if(v.src.startsWith('blob:'))URL.revokeObjectURL(v.src);v.removeAttribute('src');v.load();$('#videoOverlay').style.display='none'}
+$('#videoClose').onclick=closeVideo;$('#videoOverlay').addEventListener('click',e=>{if(e.target.id==='videoOverlay')closeVideo()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#videoOverlay').style.display==='flex')closeVideo();if($('#wordOverlay').style.display==='flex')$('#wordOverlay').style.display='none'}});
+$('#fword').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;wordFileName=file.name.replace(/\.[^.]+$/,'')||'سند';const ext=(file.name.split('.').pop()||'').toLowerCase();openWordEditor();$('#wordHint').textContent='در حال بازکردن فایل…';try{if(ext==='docx'){await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');const result=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});const doc=new DOMParser().parseFromString(result.value,'text/html');doc.querySelectorAll('script,iframe,object,embed,link,meta').forEach(n=>n.remove());doc.body.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{if(/^on/i.test(a.name))n.removeAttribute(a.name)}));$('#wordEditor').innerHTML=doc.body.innerHTML||'<p></p>';$('#wordHint').textContent='فایل Word باز شد؛ متن را ویرایش کنید و «ذخیره Word» را بزنید.';if(result.messages&&result.messages.length)$('#wordHint').textContent+=' برخی قالب‌بندی‌های پیچیده ممکن است دقیق منتقل نشده باشند.'}else if(ext==='txt'){const txt=await file.text();$('#wordEditor').innerHTML=txt.split(/\r?\n/).map(x=>'<p></p>').join('');$('#wordEditor').textContent=txt;$('#wordHint').textContent='متن باز شد؛ پس از ویرایش می‌توانید آن را با قالب Word ذخیره کنید.'}else if(ext==='html'||ext==='htm'){const txt=await file.text(),doc=new DOMParser().parseFromString(txt,'text/html');doc.querySelectorAll('script,iframe,object,embed,link,meta').forEach(n=>n.remove());$('#wordEditor').innerHTML=doc.body.innerHTML;$('#wordHint').textContent='سند باز شد؛ پس از ویرایش آن را ذخیره کنید.'}else{throw new Error('فایل‌های قدیمی DOC مستقیماً قابل واردکردن نیستند؛ آن‌ها را در Word به DOCX تبدیل کنید.')}}catch(err){$('#wordHint').textContent=err.message||'بازکردن فایل ناموفق بود. برای DOCX اتصال اینترنت لازم است.';toast('بازکردن سند انجام نشد ❌')}};
+document.querySelectorAll('.wordTools [data-cmd]').forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.cmd,false,null);$('#wordEditor').focus()});
+$('#wordSave').onclick=()=>{const body=$('#wordEditor').innerHTML;const html='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,Tahoma,sans-serif;direction:rtl;line-height:1.9}p{margin:0 0 10px}</style></head><body>'+body+'</body></html>';const blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(wordFileName||'سند')+'-ویرایش‌شده.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);toast('نسخه قابل‌بازشدن در Word ذخیره شد ✅')};
+$('#wordPrint').onclick=()=>{const w=window.open('','_blank');if(!w)return toast('مرورگر اجازه پنجره چاپ را نداد');w.document.write('<html><head><meta charset="utf-8"><title>چاپ سند</title><style>body{font-family:Arial,Tahoma;direction:rtl;line-height:1.9;padding:24px}</style></head><body>'+$('#wordEditor').innerHTML+'</body></html>');w.document.close();w.focus();w.print()};
+$('#wordClose').onclick=()=>$('#wordOverlay').style.display='none';$('#wordOverlay').addEventListener('click',e=>{if(e.target.id==='wordOverlay')$('#wordOverlay').style.display='none'});
+function openGuide(){$('#guideOverlay').style.display='flex'}
+function closeGuide(){$('#guideOverlay').style.display='none'}
+$('#guideClose').onclick=closeGuide;$('#guideBack').onclick=closeGuide;
+$('#guideOverlay').addEventListener('click',e=>{if(e.target.id==='guideOverlay')closeGuide()});
+const CH=[['🔒 قفل بوم هنگام نوشتن',()=>lkd,v=>lkd=v],['نوشتن درشت',()=>big,v=>big=v],['شکل و خط هوشمند',()=>sn,v=>sn=v],['خوش‌نویس',()=>cal,v=>cal=v],['نرمی خط',()=>sm,v=>sm=v]];
+function rc(){const c=$('#chips');c.innerHTML='';CH.forEach(([l,g,s])=>{const b=document.createElement('button');b.className='ch'+(g()?' on':'');b.textContent=l;b.onclick=()=>{s(!g());rc()};c.append(b)})}
+function upd(){const t=TL.flatMap(c=>c[2]).find(x=>x[0]==tool),c=$('#ti_cur');if(t&&tool!='era'){c.firstChild.textContent=t[1];c.lastChild.textContent=t[2]}c.classList.toggle('on',tool!='era');$('#ti_ere').classList.toggle('on',tool=='era')}
+function rl(t){const b=$('#ti_rec');b.lastChild.textContent=t;b.firstChild.textContent=t=='پایان'?'⏹':'⏺';b.classList.toggle('on',t=='پایان')}
+$('#pb').append($('#bpv'),$('#pn'),$('#pt'),$('#bnx'));
+[['رنگ',['#sws','#cc']],['ضخامت',['#wr']],['شفافیت',['#op']],['پس‌زمینه',['#bgs']]].forEach(([l,ids])=>{const d=document.createElement('div');d.className='pr';d.innerHTML='<span>'+l+'</span>';ids.forEach(i=>d.append($(i)));pe.append(d)});
+
+let R2={};
+const PL=['#a78bfa','#2dd4bf','#fb923c','#f472b6','#60a5fa','#facc15'];
+function mpd(o){const w=o.w,h=o.h,d=o.d||{},k=o.k,c=cx;c.strokeStyle='#4b3a8f';c.lineWidth=1.5;c.textAlign='center';c.textBaseline='middle';
+if(k=='stk'){c.font=Math.min(h*.8,w*1.6/Math.max(1,[...d.t].length))+'px Vazirmatn,sans-serif';if(d.bg){c.fillStyle=d.bg;c.beginPath();(c.roundRect||c.rect).call(c,0,0,w,h,12);c.fill();c.stroke()}c.fillStyle='#1b2a4e';c.fillText(d.t,w/2,h/2)}
+else if(k=='bar'||k=='choc'){for(let i=0;i<d.n;i++){c.fillStyle=i<d.f?(k=='choc'?'#8d5a3b':'#fbbf24'):'#fff';c.fillRect(i*w/d.n,0,w/d.n,h);c.strokeRect(i*w/d.n,0,w/d.n,h)}}
+else if(k=='pie'){const r=Math.min(w,h)/2;for(let i=0;i<d.n;i++){c.fillStyle=i<d.f?d.c:'#fff';c.beginPath();c.moveTo(w/2,h/2);c.arc(w/2,h/2,r,i*6.2832/d.n-1.5708,(i+1)*6.2832/d.n-1.5708);c.closePath();c.fill();c.stroke()}}
+else if(k=='grid'){for(let i=0;i<d.r;i++)for(let j=0;j<d.m;j++){c.fillStyle=i*d.m+j<d.f?'#c4b5fd':'#fff';c.fillRect(j*w/d.m,i*h/d.r,w/d.m,h/d.r);c.strokeRect(j*w/d.m,i*h/d.r,w/d.m,h/d.r)}}
+else if(k=='tally'){c.lineWidth=3;for(let i=0;i<d.n;i++){const g=i/5|0,x=g*60+i%5*10+5;c.beginPath();if(i%5<4){c.moveTo(x,5);c.lineTo(x,h-5)}else{c.moveTo(g*60,h-8);c.lineTo(g*60+45,8)}c.stroke()}}
+else if(k=='nl'){c.fillStyle='#1b2a4e';c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();const n=Math.max(1,Math.round((d.b-d.a)/d.s));c.font='15px sans-serif';for(let i=0;i<=n;i++){const x=10+i*(w-20)/n;c.beginPath();c.moveTo(x,h/2-8);c.lineTo(x,h/2+8);c.stroke();c.fillText(fa(+(d.a+i*d.s).toFixed(2)),x,h/2+24)}}
+else if(k=='h100'||k=='mul'){c.font='13px sans-serif';for(let i=0;i<10;i++)for(let j=0;j<10;j++){const x=j*w/10,y=i*h/10;c.fillStyle=(i+j)%2?'#eef2ff':'#fff';c.fillRect(x,y,w/10,h/10);c.strokeRect(x,y,w/10,h/10);c.fillStyle='#1b2a4e';c.fillText(fa(k=='h100'?i*10+j+1:(i+1)*(j+1)),x+w/20,y+h/20)}}
+else if(k=='tf'){for(let i=0;i<10;i++){const x=i%5*w/5,y=(i/5|0)*h/2;c.strokeRect(x,y,w/5,h/2);if(i<d.f){c.fillStyle='#ef4444';c.beginPath();c.arc(x+w/10,y+h/4,w/12,0,6.3);c.fill()}}}
+else if(k=='cq'){const C=['#f5f5f5','#ef4444','#86efac','#c084fc','#fde047','#15803d','#374151','#7c2d12','#2563eb','#f97316'];for(let i=0;i<10;i++){c.fillStyle=C[i];c.fillRect(0,i*h/10,(i+1)*w/10,h/10-2);c.strokeRect(0,i*h/10,(i+1)*w/10,h/10-2)}}
+else if(k=='abq'){c.strokeRect(0,0,w,h);for(let r=0;r<5;r++){const y=(r+.5)*h/5;c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();for(let b=0;b<10;b++){c.fillStyle=b<5?'#ef4444':'#3b82f6';c.beginPath();c.arc(14+b*18,y,8,0,6.3);c.fill();c.stroke()}}}
+else if(k=='pv'){const n=d.L.length;c.font='14px Vazirmatn,sans-serif';for(let i=0;i<n;i++){c.fillStyle='#ede4fd';c.fillRect(i*w/n,0,w/n,h/3);c.strokeRect(i*w/n,0,w/n,h);c.fillStyle='#1b2a4e';c.fillText(d.L[i],(i+.5)*w/n,h/6)}c.strokeRect(0,0,w,h/3)}
+else if(k=='cube'){const s=w*.7,t=h*.7,x=w*.3,y=h*.3;c.fillStyle='#fde68a';c.fillRect(0,y,s,t);c.strokeRect(0,y,s,t);c.fillStyle='#fcd34d';c.beginPath();c.moveTo(0,y);c.lineTo(x,0);c.lineTo(s+x,0);c.lineTo(s,y);c.closePath();c.fill();c.stroke();c.fillStyle='#f59e0b';c.beginPath();c.moveTo(s,y);c.lineTo(s+x,0);c.lineTo(s+x,t);c.lineTo(s,t+y);c.closePath();c.fill();c.stroke()}
+else if(k=='net'){const u=w/4;[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]].forEach(([i,j],n)=>{c.fillStyle=PL[n];c.fillRect(i*u,j*u,u,u);c.strokeRect(i*u,j*u,u,u)})}
+else if(k=='sph'||k=='hem'){const g=c.createRadialGradient(w*.35,h*.3,5,w/2,h/2,w/2);g.addColorStop(0,'#fff');g.addColorStop(1,k=='sph'?'#a78bfa':'#2dd4bf');c.fillStyle=g;c.beginPath();if(k=='sph')c.arc(w/2,h/2,w/2,0,6.3);else{c.arc(w/2,h,w/2,Math.PI,0);c.closePath()}c.fill();c.stroke()}
+else if(k=='cyl'){c.fillStyle='#7dd3fc';c.fillRect(0,h*.12,w,h*.76);c.beginPath();c.ellipse(w/2,h*.88,w/2,h*.12,0,0,6.3);c.fill();c.beginPath();c.moveTo(0,h*.12);c.lineTo(0,h*.88);c.moveTo(w,h*.12);c.lineTo(w,h*.88);c.stroke();c.beginPath();c.ellipse(w/2,h*.88,w/2,h*.12,0,0,3.1416);c.stroke();c.fillStyle='#bae6fd';c.beginPath();c.ellipse(w/2,h*.12,w/2,h*.12,0,0,6.3);c.fill();c.stroke()}
+else if(k=='cone'){c.fillStyle='#fbbf24';c.beginPath();c.moveTo(w/2,0);c.lineTo(w,h*.88);c.ellipse(w/2,h*.88,w/2,h*.12,0,0,3.1416);c.closePath();c.fill();c.stroke()}
+else if(k=='pyr'){c.fillStyle='#f87171';c.beginPath();c.moveTo(w/2,0);c.lineTo(0,h*.8);c.lineTo(w*.4,h);c.closePath();c.fill();c.stroke();c.fillStyle='#ef4444';c.beginPath();c.moveTo(w/2,0);c.lineTo(w*.4,h);c.lineTo(w,h*.85);c.closePath();c.fill();c.stroke()}
+else if(k=='bch'){const m=Math.max(...d.v,1),b=w/d.v.length;d.v.forEach((v,i)=>{const hh=(h-30)*v/m;c.fillStyle=PL[i%6];c.fillRect(i*b+6,h-20-hh,b-12,hh);c.strokeRect(i*b+6,h-20-hh,b-12,hh);c.fillStyle='#1b2a4e';c.font='14px sans-serif';c.fillText(fa(v),i*b+b/2,h-8)});c.beginPath();c.moveTo(0,h-20);c.lineTo(w,h-20);c.stroke()}
+else if(k=='pch'){const t=d.v.reduce((a,b)=>a+b,0)||1;let a0=-1.5708;d.v.forEach((v,i)=>{const a1=a0+v/t*6.2832;c.fillStyle=PL[i%6];c.beginPath();c.moveTo(w/2,h/2);c.arc(w/2,h/2,w/2,a0,a1);c.closePath();c.fill();c.stroke();a0=a1})}}
+const mk=(k,w,h,d)=>{const c=vc();ps();objs.push(sel={t:'mp',k,d,c:'#4b3a8f',x:c.x-w/2+(Math.random()-.5)*80,y:c.y-h/2+(Math.random()-.5)*80,w,h,a:0});st('sel');sv()},
+nm=(m,df)=>(prompt(m,df)||df).split(/[x×*\/,،]/).map(x=>+x||0),
+T0=id=>TL.flatMap(c=>c[2]).find(x=>x[0]==id),
+ST=(i,e,l)=>[i,e,l,()=>mk('stk',64,64,{t:e})],
+FR=(i,e,l,k,c)=>[i,e,l,()=>{const[f,n]=nm('کسر را بنویسید (مثال 3/4):','3/4');mk(k,k=='pie'?220:300,k=='pie'?220:70,{n:n>0?n:4,f,c})}],
+GR=(i,e,l,df)=>[i,e,l,()=>{let[r,m,f]=nm('سطر، ستون، خانه‌های رنگی (مثال '+df+'):',df);r=Math.max(1,r);m=Math.max(1,m);mk('grid',m*50,r*50,{r,m,f})}],
+PV=(i,e,l,L)=>[i,e,l,()=>mk('pv',60*L.length,110,{L})],
+gi=n=>()=>{oc=TL.findIndex(c=>c[0].includes(n));pv(0);rpl()},
+NV=(i,e,l,a,b,s)=>[i,e,l,()=>{const[x,y,z]=nm('شروع، پایان، گام (مثال '+[a,b,s]+'):',[a,b,s]+'');mk('nl',640,70,{a:x,b:y,s:z||s})}];
+W2.dice=b=>{b.innerHTML='<div id=o class=big style="font-size:70px">⚀</div><button id=g>🎲 بینداز</button>';$('#g').onclick=()=>{let n=0;const t=setInterval(()=>{$('#o').textContent='⚀⚁⚂⚃⚄⚅'[Math.random()*6|0];if(++n>9)clearInterval(t)},70)}};
+W2.coin=b=>{b.innerHTML='<div id=o class=big style="font-size:60px">🪙</div><button id=g>سکه بینداز</button><div id=cn style="text-align:center"></div>';const q=[0,0];$('#g').onclick=()=>{const h=Math.random()<.5;q[h?0:1]++;$('#o').textContent=h?'👑':'🔢';$('#cn').textContent='شیر: '+fa(q[0])+' | خط: '+fa(q[1])}};
+W2.lt=b=>{b.innerHTML='<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;direction:rtl;max-width:340px">'+[...'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی'].map(c=>'<button style="font-size:20px;padding:6px 2px">'+c+'</button>').join('')+'</div>';b.querySelectorAll('button').forEach(x=>x.onclick=()=>mk('stk',70,70,{t:x.textContent,bg:'#fff'}))};
+const vals=()=>prompt('مقدارها را با ویرگول بنویسید (مثال 3,5,2,6):','3,5,2,6').split(/[,،]/).map(x=>+x).filter(x=>x>0).slice(0,8);
+const NEW=[TL[0],
+['عدد، شمارش و محاسبه','🔢',[['tally','📊','چوب‌خط',()=>{const[n]=nm('تعداد (مثال 12):','12');mk('tally',Math.ceil(n/5)*60,70,{n})}],ST('b1','🔴','مهره شمارش'),['card','🔢','کارت عدد',()=>{const t=prompt('عدد روی کارت:','5');if(t)mk('stk',90,90,{t,bg:'#fff'})}],['tf','🔲','قاب ده‌تایی',()=>{const[f]=nm('تعداد مهره (۰ تا ۱۰):','5');mk('tf',300,120,{f})}],['h100','💯','جدول صدتایی',()=>mk('h100',380,380,{})],['abq','🧮','چرتکه',()=>mk('abq',210,170,{})],['cq','🟩','میله‌های کوئیزنر',()=>mk('cq',300,200,{})],['u1','🟪','یکی',()=>mk('grid',40,40,{r:1,m:1,f:1})],['u10','▮','ده‌تایی',()=>mk('grid',40,300,{r:10,m:1,f:10})],['u100','🟦','صدتایی',()=>mk('grid',300,300,{r:10,m:10,f:100})],['u1000','🧊','هزارتایی',()=>mk('cube',160,160,{})],ST('coin','🪙','سکه‌های شمارش'),NV('nl','↔️','محور',0,10,1),ST('pat','🔺','الگوی شکلی'),ST('bsk','🧺','سبد شمارش'),ST('mny','💵','پول آموزشی'),['mul','✖️','جدول ضرب',()=>mk('mul',380,380,{})],['arr','⚏','آرایه ضرب',()=>{const[r,m]=nm('سطر×ستون (مثال 3x4):','3x4');mk('grid',Math.max(1,m)*40,Math.max(1,r)*40,{r:Math.max(1,r),m:Math.max(1,m),f:r*m})}],['col','➕','محاسبه ستونی',()=>{const m=(prompt('عملیات (مثال 123+45):','123+45')||'').match(/(\d+)\s*([+\-×*])\s*(\d+)/);if(m){const c=vc();ps();objs.push({t:'txt',f:1,q:m[1]+'\n'+m[2]+' '+m[3]+'\n──────\n',x:c.x+60,y:c.y-60,c:col,s:34,w:1});draw();sv()}}],PV('pv1','🏛️','تبدیل ارزش مکانی',['هزار','صدگان','دهگان','یکان']),ST('fing','🖐️','شمارش با انگشتان'),T0('fx')]],
+['کسر، اعشار و تناسب','🍕',[FR('fb','▭','نوار کسر','bar',''),FR('fp','⭕','دایره کسر','pie','#a78bfa'),GR('fg','▦','شبکه کسر','4,5,12'),['fbs','📶','نوارهای کسر',()=>{const c=vc();ps();[1,2,3,4,5,6].forEach((n,i)=>objs.push({t:'mp',k:'bar',d:{n,f:n},c:'#4b3a8f',x:c.x-150,y:c.y-120+i*42,w:300,h:38,a:0}));sv();draw()}],GR('fa','🔳','ضرب مساحتی کسر','3,4,6'),['pc','％','شبکه درصد',()=>{const[p]=nm('درصد (۰ تا ۱۰۰):','25');mk('grid',240,240,{r:10,m:10,f:p})}],['rt','⚖️','جدول تناسب',()=>st('tbl')],PV('pvi','🔢','ارزش مکانی صحیح',['هزار','صدگان','دهگان','یکان']),PV('pvd','🔣','ارزش مکانی اعشاری',['صدگان','دهگان','یکان','دهم','صدم']),FR('pz','🍕','پیتزا','pie','#f59e0b'),['tb','▦','جدول',()=>st('tbl')],FR('ck','🍰','کیک','pie','#f9a8d4'),FR('ch','🍫','شکلات','choc',''),NV('nd','📏','محور اعشاری',0,1,.1)]],
+['شکل‌های هندسی و تقارن','📐',['line','arrow','ell','rect','tri','ply','tbl'].map(T0)],
+['حجم‌ها و گستره‌ها','🧊',[['cb','🧊','مکعب و حجم',()=>mk('cube',140,140,{})],['cu','📦','مکعب مستطیل',()=>mk('cube',220,130,{})],['net','🗃️','گسترده مکعب',()=>mk('net',240,180,{})],['sph','⚽','کره',()=>mk('sph',130,130,{})],['cyl','🥫','استوانه',()=>mk('cyl',110,140,{})],['cone','🔺','مخروط',()=>mk('cone',120,140,{})],['pyr','🔻','هرم',()=>mk('pyr',140,140,{})],['hem','🥣','نیم‌کره',()=>mk('hem',150,75,{})]]],
+['اندازه‌گیری و ابزار هندسه','⏱️',['clk','rul','pro','cmp','ca','sw'].map(T0)],
+['آمار و احتمال','📊',[['bch','📊','نمودار ستونی',()=>{const v=vals();if(v.length)mk('bch',Math.max(200,v.length*60),200,{v})}],['pch','🥧','نمودار دایره‌ای',()=>{const v=vals();if(v.length)mk('pch',200,200,{v})}],['dice','🎲','تاس',()=>wg('dice')],['coin2','🪙','سکه احتمال',()=>wg('coin')]]],
+['فارسی پایه اول و قرآن','📖',[['lt','ا','حروف فارسی و کلمه‌سازی',()=>wg('lt')],['lh','✍️','لوحه‌نویسی و دست‌ورزی',()=>{bgk='lines';$('#bgs').value='lines';cal=1;st('pen');rc()}]]],
+['شکل‌های تصویری و شمارشی','🧸',[['sticker','🧸','استیکر',()=>{const v=prompt('نشانه یا شکل استیکر را وارد کنید:','⭐');if(v)mk('stk',90,90,{t:v,bg:'#fff'})}],['🍎','سیب'],['🍪','بیسکویت'],['⭐','ستاره'],['🍊','پرتقال'],['🍐','گلابی'],['🍌','موز'],['🍓','توت‌فرنگی'],['🥕','هویج'],['🍇','انگور'],['🥚','تخم‌مرغ'],['🖍️','مداد رنگی'],['📘','کتاب'],['🐟','ماهی'],['🍃','برگ'],['🍉','هندوانه'],['🎈','بادکنک'],['🌸','گل']].map(([e,l],i)=>ST('e'+i,e,l))],
+['کتاب، عکس و طراحی درس','🖼️',[T0('im'),T0('bk'),['note','🗒️','یادداشت',()=>{const t=prompt('متن یادداشت:');if(t)mk('stk',220,80,{t,bg:'#fef9c3'})}],T0('im'),T0('dbl'),T0('fnd'),T0('crp'),['tm','⏲️','تایمر',()=>wg('tm')],['dup','⧉','تکثیر گروهی',()=>act('x')]]],
+['ابزارها بر اساس پایه','🎒',[['g12','1️⃣','اول و دوم • عدد و شمارش',gi('عدد')],['g34','3️⃣','سوم و چهارم • محاسبه و کسر',gi('کسر')],['g56','5️⃣','پنجم و ششم • ریاضی پیشرفته',gi('حجم')],['gst','📊','آمار و احتمال',gi('آمار')],['ggm','📐','هندسه و اندازه‌گیری',gi('اندازه')],['gall','📚','همه ابزارهای ریاضی',()=>{oc=-1;pv(0);rpl()}]]],
+['تدریس‌های من، ضبط و خروجی','📁',[['rec','⏺','ضبط تدریس',()=>R2.mr?stopRec():pv(1)],['arc','📁','آرشیو ضبط‌ها',arc],T0('png'),T0('sp'),T0('op'),T0('pgn'),['gop','🔢','رفتن به صفحه',()=>go(+prompt('شماره صفحه:',pg))],['pres','🖥️','ارائه (تمام‌صفحه)',()=>ck('#bfs')]]],
+['تنظیمات و نمایش تخته','⚙️',[T0('hand'),T0('zi'),T0('zo'),T0('fs'),T0('hp'),['set','⚙️','تنظیمات (رنگ، ضخامت، پس‌زمینه)',()=>pe.style.display='block'],T0('g'),T0('s'),T0('r'),T0('f'),T0('b'),T0('d'),T0('cl')]]];
+TL.splice(0,TL.length,...NEW);
+/* مدیریت یکپارچه میکروفون */
+let sharedMic=null;
+async function requestMic(){
+ if(location.protocol==='content:' || location.protocol==='file:' || !window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+  throw new Error('open-on-https');
+ }
+ if(sharedMic && sharedMic.getAudioTracks().some(t=>t.readyState==='live')) return sharedMic;
+ try{
+  sharedMic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  return sharedMic;
+ }catch(e){
+  if(e && (e.name==='NotAllowedError' || e.name==='PermissionDeniedError')) throw new Error('permission-denied');
+  throw e;
+ }
+}
+function releaseMic(stream){
+ if(stream) stream.getTracks().forEach(t=>t.stop());
+ if(!stream || stream===sharedMic) sharedMic=null;
+}
+/* ضبط */
+function pv(r){$('#ptt').textContent=r?'ضبط و خروجی تدریس':'همه ابزارها';['#ps','#hn','#pls'].forEach(i=>$(i).style.display=r?'none':'');$('#rsec').style.display=r?'block':'none';pnl.style.display='block';if(r)ri()}
+$('#pbk').onclick=()=>{if($('#rsec').style.display=='block')pv(0);else{oc=-1;$('#ps').value='';rpl()}};
+async function ri(){if(!window.MediaRecorder)return;const q=t=>MediaRecorder.isTypeSupported(t)?'✅':'—';$('#rinfo').textContent='تخته + صدا: WebM '+q('video/webm;codecs=vp8,opus')+' | MP4 '+q('video/mp4')+' — فقط تصویر: WebM '+q('video/webm')+' | MP4 '+q('video/mp4')+' — فقط صدا: WebM '+q('audio/webm')+' | MP4 '+q('audio/mp4');
+try{const p=await navigator.permissions.query({name:'microphone'});$('#rmi').textContent='مجوز میکروفون: '+({granted:'فعال',denied:'مسدود',prompt:'نیازمند اجازه'}[p.state])}catch(e){}}
+const MT=(fm,a,v)=>{const W=a&&v?['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm']:a?['audio/webm;codecs=opus','audio/webm']:['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'],M=a&&v?['video/mp4;codecs=avc1,mp4a.40.2','video/mp4']:a?['audio/mp4;codecs=mp4a.40.2','audio/mp4']:['video/mp4;codecs=avc1','video/mp4'],f=L=>L.find(t=>MediaRecorder.isTypeSupported(t));return fm=='mp4'?f(M)||f(W):f(W)||f(M)};
+const DB=()=>new Promise((ok,no)=>{const q=indexedDB.open('sbrec',1);q.onupgradeneeded=()=>q.result.createObjectStore('r',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no()});
+const dbp=async(m,v)=>{const d=await DB();return new Promise((ok,no)=>{const s=d.transaction('r',m=='all'?'readonly':'readwrite').objectStore('r'),q=m=='all'?s.getAll():m=='del'?s.delete(v):s.put(v);q.onsuccess=()=>ok(q.result);q.onerror=()=>no()})};
+function shw(b,n){const v=$('#rv');v.src=URL.createObjectURL(b);$('#rd').href=v.src;$('#rd').download=n;$('#rm').style.display='flex'}
+async function arc(){clearInterval(wi);let L=[];try{L=await dbp('all')}catch(e){}const b=$('#wb');$('#wd').style.display='block';b.dataset.k='arc';b.innerHTML='<b>📁 آرشیو ضبط‌ها</b>'+(L.length?'':'<p>هنوز ضبطی ذخیره نشده است.</p>');
+L.reverse().forEach(r=>{const d=document.createElement('div');d.style.cssText='display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px';d.innerHTML='<span style="flex:1;direction:ltr;text-align:left"></span>';d.firstChild.textContent=r.name+' · '+(r.size/1048576).toFixed(1)+'MB';
+[['▶',()=>shw(r.blob,r.name)],['🗑',async()=>{await dbp('del',r.id);arc()}]].forEach(([t,f])=>{const x=document.createElement('button');x.textContent=t;x.onclick=f;d.append(x)});b.append(d)})}
+async function rs2(a,v,test){if(R2.mr)return toast('ضبط در حال انجام است');if(!window.MediaRecorder)return toast('مرورگر شما از ضبط پشتیبانی نمی‌کند ❌');
+let au=null;if(a){try{au=await requestMic()}catch(e){const msg=e.message==='open-on-https'?'این فایل با content:// یا file:// باز شده است. برای ضبط صدا باید آن را در Chrome از یک نشانی HTTPS باز کنید؛ از داخل RAR یا فایل‌منیجر مجوز میکروفون صادر نمی‌شود.':e.message==='permission-denied'?'مرورگر اجازه میکروفون نداده است. مجوز Microphone را برای همین سایت در Chrome فعال کنید و دوباره دکمه ضبط را بزنید.':'میکروفون در دسترس نیست ('+(e.name||'خطا')+'). تنظیمات گوشی و مرورگر را بررسی کنید.';return toast(msg+' ❌')}}
+const tr=[];if(v)tr.push(...cv.captureStream(30).getVideoTracks());if(au)tr.push(...au.getAudioTracks());
+const ft2=$('#rfm').value,mt=MT(ft2,a,v);if(!mt){au&&au.getTracks().forEach(t=>t.stop());return toast('فرمت ضبط پشتیبانی نمی‌شود ❌')}
+if(ft2=='mp4'&&!mt.includes('mp4'))toast('MP4 مستقیم پشتیبانی نمی‌شود؛ WebM انتخاب شد');
+const mr=new MediaRecorder(new MediaStream(tr),{mimeType:mt,videoBitsPerSecond:$('#rq').value*1e6,audioBitsPerSecond:128000}),ch=[];
+R2={mr,t0:Date.now(),acc:0};mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+mr.onstop=async()=>{clearInterval(R2.iv);clearInterval(R2.tm);releaseMic(au);const x=mt.includes('mp4')?(v?'mp4':'m4a'):(v?'webm':'weba'),b=new Blob(ch,{type:mt.split(';')[0]}),n='smartboard-'+new Date().toISOString().slice(0,16).replace(/[T:]/g,'-')+'.'+x;R2={};$('#rb').style.display='none';rl('ضبط');
+try{await dbp('put',{id:Date.now(),name:n,blob:b,size:b.size,v})}catch(e){}shw(b,n);toast('ضبط پایان یافت و در آرشیو ذخیره شد ✅')};
+mr.start(1000);if(v)R2.iv=setInterval(draw,70);$('#rb').style.display='flex';rl('پایان');pnl.style.display='none';
+R2.tm=setInterval(()=>{const s=(R2.acc+(R2.mr.state=='recording'?Date.now()-R2.t0:0))/1000|0;$('#rt').textContent=fa(fm(s));if(test&&s>=60)R2.mr.stop()},500);toast('ضبط شروع شد 🔴')}
+const stopRec=()=>R2.mr&&R2.mr.state!='inactive'&&R2.mr.stop();
+$('#rm1').onclick=()=>rs2(1,1);$('#rm2').onclick=()=>rs2(0,1);$('#rm3').onclick=()=>rs2(1,0);$('#rt1').onclick=()=>rs2(1,1,1);$('#rt2').onclick=()=>rs2(0,1,1);
+$('#rst').onclick=stopRec;$('#rps').onclick=e=>{const m=R2.mr;if(!m)return;if(m.state=='recording'){R2.acc+=Date.now()-R2.t0;m.pause();e.target.textContent='▶'}else{R2.t0=Date.now();m.resume();e.target.textContent='⏸'}};
+$('#rar').onclick=()=>{pnl.style.display='none';arc()};
+$('#rgd').onclick=()=>alert('راهنمای ضبط گوشی:\n• صفحه را روشن نگه دارید و از برنامه خارج نشوید.\n• برای صدا، مجوز میکروفون را اجازه دهید.\n• روی گوشی ضعیف، کیفیت «سبک» را انتخاب کنید.\n• بعد از پایان ضبط، فایل در آرشیو ذخیره و آماده دانلود است.');
+$('#rpm').onclick=()=>alert('راهنمای مجوز میکروفون:\n۱) این فایل را از داخل RAR/فایل‌منیجر باز نکنید؛ نشانی content:// برای ضبط صدا مناسب نیست.\n۲) فایل HTML را روی یک سایت HTTPS قرار دهید و لینک آن را در Chrome باز کنید.\n۳) در Chrome، تنظیمات سایت ← Microphone را روی Allow بگذارید.\n۴) در تنظیمات اندروید ← برنامه‌ها ← Chrome ← مجوزها، میکروفون را مجاز کنید.\n۵) به صفحه برگردید و خودتان دکمه «تخته + صدای معلم» یا «فقط صدای معلم» را بزنید تا پنجره اجازه نمایش داده شود.');
+$('#rpst').onclick=async()=>{try{toast(await navigator.storage.persist()?'نگهداری پایدار آرشیو فعال شد ✅':'مرورگر درخواست را نپذیرفت')}catch(e){toast('این مرورگر از نگهداری پایدار پشتیبانی نمی‌کند')}};
+$('#rmic').onclick=async()=>{try{const m=await requestMic(),a=new AudioContext,n=a.createAnalyser(),d=new Uint8Array(n.fftSize);a.createMediaStreamSource(m).connect(n);let mx=0;const t0=Date.now(),f=()=>{n.getByteTimeDomainData(d);let v=0;d.forEach(x=>v=Math.max(v,Math.abs(x-128)));mx=Math.max(mx,v);if(Date.now()-t0<4000){$('#rmi').textContent='در حال گوش دادن… سطح صدا: '+'▮'.repeat(Math.min(10,v/9|0));requestAnimationFrame(f)}else{releaseMic(m);a.close();$('#rmi').textContent=mx>12?'میکروفون کار می‌کند ✅ | مجوز: فعال':'مجوز فعال است اما صدایی دریافت نشد؛ میکروفون را بررسی کنید ⚠️'}};f()}catch(e){$('#rmi').textContent=e.message==='open-on-https'?'این پیش‌نمایش content:// اجازه میکروفون نمی‌دهد؛ فایل را از یک نشانی HTTPS در Chrome باز کنید.':e.message==='permission-denied'?'مجوز میکروفون رد شده است؛ دسترسی Microphone را برای Chrome و سایت فعال کنید و دوباره آزمایش کنید.':'خطای میکروفون: '+(e.name||'مجوز داده نشد')+'؛ تنظیمات میکروفون را بررسی کنید.'}};
+rc();
+rs();addEventListener('resize',rs);
+try{const d=localStorage.getItem('sb');d&&ld(JSON.parse(d))}catch(e){}
+st('pen');
+</script>
+<script>
+/* ============================================================
+   PATCH: رفع ایرادهای پنل + پاک‌کن سه‌حالته + پاک‌کردن موضعی
+   + رفع نمایش ۰۰:۰۰ در ویدیوی WebM
+   ============================================================ */
+(function () {
+
+  /* ---------- ۰) حالت پاک‌کن ---------- */
+  let eraseMode = 0; // 0=کامل | 1=موضعی | 2=ناحیه‌ای
+  const ERASER_LABELS = ['🧽 کامل', '✂️ موضعی', '⬛ ناحیه‌ای'];
+  const ERASER_HINTS  = [
+    'پاک‌کردن کل خط یا شکل با لمس',
+    'پاک‌کردن فقط بخش لمس‌شده از خط',
+    'پاک‌کردن همه اشیای داخل محدوده بزرگ‌تر'
+  ];
+
+  /* ---------- ۱) هندلرهای پنل «امکانات تکمیلی» ---------- */
+  const rp    = document.getElementById('repairPanel');
+  const btn   = document.getElementById('repairMenuBtn');
+  const close = document.getElementById('repairClose');
+  const save  = document.getElementById('repairSave');
+  const rest  = document.getElementById('repairRestore');
+  const open  = document.getElementById('repairOpen');
+  const pen   = document.getElementById('repairPen');
+  const ratio = document.getElementById('repairRatio');
+  const paper = document.getElementById('repairPaper');
+  const apply = document.getElementById('repairApply');
+  const twoBtn= document.getElementById('repairTwo');
+  const eSize = document.getElementById('repairEraseSize');
+
+  if (btn)   btn.onclick   = () => { rp.style.display = 'flex'; };
+  if (close) close.onclick = () => { rp.style.display = 'none'; };
+  if (rp)    rp.addEventListener('click', e => { if (e.target === rp) rp.style.display = 'none'; });
+
+  if (save) save.onclick = () => {
+    dl(new Blob([js()], { type: 'application/json' }), 'smartboard-session.json');
+    toast('جلسه ذخیره شد ✅');
+  };
+
+  if (rest) rest.onclick = () => {
+    try {
+      const d = localStorage.getItem('sb');
+      if (!d) { toast('جلسه ذخیره‌شده‌ای پیدا نشد'); return; }
+      ld(JSON.parse(d));
+      toast('جلسه بازیابی شد ✅');
+    } catch (e) { toast('بازیابی ناموفق بود ❌'); }
+  };
+
+  if (open) open.onclick = () => {
+    const f = document.getElementById('fj');
+    if (f) f.click();
+    rp.style.display = 'none';
+  };
+
+  if (pen) pen.onchange = e => {
+    const v = e.target.value;
+    if (v === 'cal') { cal = 1; big = 0; st('pen'); }
+    else if (v === 'pen') { cal = 0; big = 0; st('pen'); }
+    else { cal = 0; big = 0; st(v); }
+    rc();
+    toast('نوع قلم تغییر کرد');
+  };
+
+  if (eSize) eSize.onchange = e => {
+    eraseRadius = +e.target.value;
+    toast('اندازه پاک‌کن تغییر کرد');
+  };
+
+  if (ratio) ratio.onchange = e => {
+    const v = e.target.value;
+    const box = document.getElementById('bw');
+    if (!box) return;
+    if (v === 'auto') {
+      box.style.flex = '';
+      box.style.aspectRatio = '';
+      box.style.width = '';
+      box.style.height = '';
+      rs();
+      toast('اندازه آزاد شد');
+      return;
+    }
+    const [w, h] = v.split('/').map(Number);
+    if (w && h) {
+      box.style.flex = 'none';
+      box.style.width = 'calc(100% - 20px)';
+      box.style.aspectRatio = w + ' / ' + h;
+      box.style.height = 'auto';
+      rs();
+      toast('نسبت صفحه اعمال شد');
+    }
+  };
+
+  if (paper) paper.onchange = e => { window._paperSize = e.target.value; };
+  if (apply) apply.onclick = () => { rs(); toast('اندازه صفحه اعمال شد ✅'); };
+
+  if (twoBtn) twoBtn.onclick = () => {
+    if (!pdf) { toast('نمایش دوصفحه‌ای مخصوص کتاب PDF است'); return; }
+    dbl(twoBtn);
+    rp.style.display = 'none';
+  };
+
+  /* ---------- ۲) پاک‌کردن موضعی (تقسیم خط) ---------- */
+  function partialEraseObj(o, q, r) {
+    if (!F(o.t)) return ht(o, q, r) ? null : [o];
+    const p = o.p, segs = [], cur = [];
+    for (let i = 0; i < p.length; i += 2) {
+      const dx = p[i] - q.x, dy = p[i+1] - q.y;
+      if (dx*dx + dy*dy < r*r) {
+        if (cur.length >= 4) segs.push(cur.slice());
+        cur.length = 0;
+      } else {
+        cur.push(p[i], p[i+1]);
+      }
+    }
+    if (cur.length >= 4) segs.push(cur);
+    if (segs.length === 0) return null;
+    if (segs.length === 1 && segs[0].length === p.length) return [o];
+    return segs.map(s => ({ ...o, p: s }));
+  }
+
+  window.er = function (q) {
+    if (eraseMode === 2) {
+      const n = objs.filter(o => !ht(o, q, eraseRadius * 1.6));
+      if (n.length !== objs.length) { objs.splice(0, objs.length, ...n); sel = 0; draw(); }
+      return;
+    }
+    if (eraseMode === 1) {
+      const n = []; let changed = false;
+      for (const o of objs) {
+        const res = partialEraseObj(o, q, eraseRadius);
+        if (res === null) { changed = true; continue; }
+        if (res.length === 1 && (res[0] === o || res[0].p === o.p)) { n.push(o); continue; }
+        changed = true; n.push(...res);
+      }
+      if (changed) { objs.splice(0, objs.length, ...n); sel = 0; draw(); }
+      return;
+    }
+    const n = objs.filter(o => !ht(o, q, eraseRadius));
+    if (n.length !== objs.length) { objs.splice(0, objs.length, ...n); sel = 0; draw(); }
+  };
+
+  window.rc = function () {
+    const c = document.querySelector('#chips');
+    c.innerHTML = '';
+    CH.forEach(([l, g, s]) => {
+      const b = document.createElement('button');
+      b.className = 'ch' + (g() ? ' on' : '');
+      b.textContent = l;
+      b.onclick = () => { s(!g()); rc(); };
+      c.append(b);
+    });
+    if (tool === 'era') {
+      const sp = document.createElement('span');
+      sp.className = 'sp';
+      c.append(sp);
+      ERASER_LABELS.forEach((l, i) => {
+        const b = document.createElement('button');
+        b.className = 'ch' + (eraseMode === i ? ' on' : '');
+        b.title = ERASER_HINTS[i];
+        b.textContent = l;
+        b.onclick = () => { eraseMode = i; rc(); toast(ERASER_HINTS[i]); };
+        c.append(b);
+      });
+    }
+  };
+
+  const _st = window.st;
+  window.st = function (k) {
+    _st(k);
+    try { rc(); } catch (e) {}
+  };
+
+  /* ---------- ۳) رفع نمایش ۰۰:۰۰ در ویدیوی WebM ضبط‌شده ---------- */
+  window.shw = function (b, n) {
+    const v  = document.getElementById('rv');
+    const rd = document.getElementById('rd');
+    const url = URL.createObjectURL(b);
+
+    v.src = url;
+    rd.href = url;
+    rd.download = n;
+    document.getElementById('rm').style.display = 'flex';
+
+    const fixDuration = () => {
+      if (isFinite(v.duration) && v.duration > 0) return;
+      const onSeeked = () => {
+        if (isFinite(v.duration) && v.duration > 0) {
+          v.removeEventListener('seeked', onSeeked);
+          try { v.currentTime = 0; } catch (e) {}
+        }
+      };
+      v.addEventListener('seeked', onSeeked);
+      try { v.currentTime = 1e101; } catch (e) {}
+    };
+
+    if (v.readyState >= 1) fixDuration();
+    else v.addEventListener('loadedmetadata', fixDuration, { once: true });
+  };
+
+  /* همچنین پخش‌کننده اصلی ویدیو (بازکردن فایل ویدیو) هم همین رفتار را داشته باشد */
+  const vp = document.getElementById('videoPlayer');
+  if (vp) {
+    vp.addEventListener('loadedmetadata', function () {
+      if (!isFinite(vp.duration) || vp.duration <= 0) {
+        const onSeeked = () => {
+          if (isFinite(vp.duration) && vp.duration > 0) {
+            vp.removeEventListener('seeked', onSeeked);
+            try { vp.currentTime = 0; } catch (e) {}
+          }
+        };
+        vp.addEventListener('seeked', onSeeked);
+        try { vp.currentTime = 1e101; } catch (e) {}
+      }
+    });
+  }
+
+  /* پیام موفقیت */
+  setTimeout(() => toast('✅ اصلاحات اعمال شد'), 400);
+})();
+</script>
+</body></html>
